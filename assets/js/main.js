@@ -154,6 +154,7 @@
       else header.removeAttribute('data-theme');
       if (!animate) return;
 
+      let moved = false;
       glide.forEach((el, i) => {
         const a = before[i];
         const b = el.getBoundingClientRect();
@@ -161,13 +162,16 @@
         const s = a.width / b.width;
         const dx = (a.left + a.width / 2) - (b.left + b.width / 2);
         const dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+        // Même mise en page dans les deux thèmes : rien ne bouge, pas d'animation
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(s - 1) < .01) return;
+        moved = true;
         running.push(el.animate(
           [{ transform: `translate(${dx}px, ${dy}px) scale(${s})` }, { transform: 'none' }],
           { duration: 480, easing }
         ));
       });
 
-      if (dot) {
+      if (dot && moved) {
         running.push(dot.animate(
           [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(.4)', offset: .45 }, { opacity: 1, transform: 'none' }],
           { duration: 480, easing: 'ease-out' }

@@ -702,8 +702,11 @@ select.field__input {
   pointer-events: none;
 }
 
-/* Fond clair : photo à gauche, nom et statut empilés à droite */
-.site-header:not([data-theme="inverse"]) .site-id {
+/* Fond clair comme fond sombre (hero provisoire sans photo) : photo à
+   gauche, nom et statut empilés à droite. Pour revenir à la version sur
+   une ligne sur fond sombre, remettre :not([data-theme="inverse"]) après
+   .site-header dans les 5 règles ci-dessous. */
+.site-header .site-id {
   grid-template-areas:
     "avatar name"
     "avatar status";
@@ -711,27 +714,33 @@ select.field__input {
   row-gap: 1px;
 }
 
-.site-header:not([data-theme="inverse"]) .site-id__name {
+.site-header .site-id__name {
   margin-right: 0;
   font-size: var(--text-header-name-small);
 }
 
-.site-header:not([data-theme="inverse"]) .site-id .status {
+.site-header .site-id .status {
   font-size: var(--text-caption);
   line-height: 1.2;
 }
 
 /* La pastille passe après « Disponible » */
-.site-header:not([data-theme="inverse"]) .site-id .status__dot {
+.site-header .site-id .status__dot {
   order: 1;
 }
 
-.site-header:not([data-theme="inverse"]) .site-id .avatar {
+.site-header .site-id .avatar {
   position: static;
   margin-right: var(--space-15);
   opacity: 1;
   filter: blur(0);
   transform: scale(1);
+}
+
+/* Fond sombre : le fond noir de la photo se fondrait dans l'encre, un
+   contour fin détache le rond */
+.site-header[data-theme="inverse"] .site-id .avatar {
+  box-shadow: 0 0 0 1px var(--border-mid);
 }
 
 .avatar {
