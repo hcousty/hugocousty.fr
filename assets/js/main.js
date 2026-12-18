@@ -15,7 +15,7 @@
    5. Formulaire de contact (Brevo) : envoi en arrière-plan, puis /merci/
    6. Calendrier de réservation (Cal.com) : chargé à l'approche de la section
    7. Logos clients (accueil) : bandeau qui défile en continu
-   8. Section IA (scène jouée une fois) et pictos des cartes (survol)
+   8. Section IA (console jouée une fois) et pictos des cartes (survol)
    …
    13. Bandeau cookies : mesure d'audience et publicité, avec accord (GTM)
 
@@ -353,15 +353,16 @@
 
 
 
-  /* 8. Section IA : la scène se joue une fois, quand la section arrive
-     (trois brouillons, puis le visuel choisi qui se soulève). main.js pose
-     is-armed (état de départ) puis is-played ; le CSS fait le reste.
+  /* 8. Section IA : la console se joue une fois, quand elle arrive à
+     l'écran (les 4 demandes s'écrivent, leurs réponses se dessinent, puis
+     « Validé par Hugo »). main.js pose is-armed (état de départ) puis
+     is-played ; le CSS fait le reste.
      Animations réduites ou sans JS : l'état final, sans mouvement.
      8 bis. Pictos des cartes : au survol (ordinateur), les pièces bougent
      en CSS ; sur écran tactile, chaque picto joue ce mouvement une fois,
      quand sa carte arrive à l'écran. */
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const aiScene = document.querySelector('.ai-scene');
+  const aiScene = document.querySelector('.ai-console');
 
   if (aiScene && !reduceMotion.matches && 'IntersectionObserver' in window) {
     aiScene.classList.add('is-armed');
@@ -370,7 +371,7 @@
         aiObserver.disconnect();
         aiScene.classList.add('is-played');
       }
-    }, { threshold: 0.5 });
+    }, { threshold: 0.35 });
     aiObserver.observe(aiScene);
   }
 

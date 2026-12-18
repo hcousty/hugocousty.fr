@@ -309,10 +309,10 @@
 
   /* Palette « Aurore » : seule couleur du site. Dégradé de la section IA
      (bleu glacier à gauche, bleu ciel, lavande, rose poudré à droite), à 40 % */
-  --band-1: rgba(255, 170, 200, .4);  /* rose poudré (à droite) */
-  --band-2: rgba(196, 168, 255, .4);  /* lavande */
-  --band-3: rgba(150, 190, 255, .4);  /* bleu ciel */
-  --band-4: rgba(120, 215, 240, .4);  /* bleu glacier (à gauche) */
+  --band-1: rgba(255, 170, 200, .22);  /* rose poudré (à droite) */
+  --band-2: rgba(196, 168, 255, .22);  /* lavande */
+  --band-3: rgba(150, 190, 255, .22);  /* bleu ciel */
+  --band-4: rgba(120, 215, 240, .22);  /* bleu glacier (à gauche) */
 
   /* Orbe animée de la section IA : mêmes teintes, pleines */
   --orb-1: #8FD8F0;

@@ -411,7 +411,7 @@
     <!-- ===================================================================
          6. À PROPOS (ancre #a-propos)
          =================================================================== -->
-    <section class="section ai-lead-in" id="a-propos" aria-labelledby="a-propos-title">
+    <section class="section" id="a-propos" aria-labelledby="a-propos-title">
       <div class="container about">
         <img class="about__photo" src="/assets/img/about-hugo-600.webp"
              srcset="/assets/img/about-hugo-600.webp 600w, /assets/img/about-hugo-900.webp 900w"
@@ -442,25 +442,42 @@
          Section à part en bloc gris large, comme Témoignages et Formats :
          contenu centré, titre en grand.
          =================================================================== -->
-    <section class="section ai-box" id="ia" aria-labelledby="ai-title">
+    <section class="section ai-box" id="ia" data-theme="inverse" aria-labelledby="ai-title">
       <div class="container ai-box__inner">
-        <!-- Scène IA : l'IA propose trois visuels (en pointillés), je choisis
-             celui qui part (il se soulève, en trait plein dégradé). Jouée une
-             fois à l'arrivée de la section (main.js, module 8). Généré par
-             tools/iso-icons.py. -->
-        <svg class="ai-scene" viewBox="0 0 300 200" role="img" aria-label="Trois visuels proposés par l’IA, en pointillés ; celui que je choisis se soulève"><defs><linearGradient id="ai-pick-grad" gradientUnits="userSpaceOnUse" x1="125.47" y1="54.2" x2="174.53" y2="159.8"><stop offset="0" style="stop-color: var(--stat-1)"/><stop offset=".4" style="stop-color: var(--stat-2)"/><stop offset=".7" style="stop-color: var(--stat-3)"/><stop offset="1" style="stop-color: var(--stat-4)"/></linearGradient></defs><g class="ai-draft ai-draft--1"><path d="M114.33 127.61L69.7 101.85L69.7 24.58L114.33 50.33Z"/><path d="M118.77 125.03L114.33 127.61L114.33 50.33L118.77 47.76Z"/><path d="M74.14 22L118.77 47.76L114.33 50.33L69.7 24.58Z"/><path class="ln" d="M75.24 66.43L108.72 85.75L108.72 53.55L75.24 34.23ZM75.24 81.89L108.72 101.2M75.24 90.9L94.75 102.17"/></g><g class="ai-draft ai-draft--2"><path d="M170.09 159.8L125.47 134.05L125.47 56.77L170.09 82.53Z"/><path d="M174.53 157.23L170.09 159.8L170.09 82.53L174.53 79.95Z"/><path d="M129.91 54.2L174.53 79.95L170.09 82.53L125.47 56.77Z"/><path class="ln" d="M131 108.29L164.49 127.61L164.49 85.75L131 66.43ZM131 117.95L164.49 137.27M131 126.96L150.52 138.23"/></g><g class="ai-pick"><path d="M170.09 159.8L125.47 134.05L125.47 56.77L170.09 82.53Z"/><path d="M174.53 157.23L170.09 159.8L170.09 82.53L174.53 79.95Z"/><path d="M129.91 54.2L174.53 79.95L170.09 82.53L125.47 56.77Z"/><path class="ln" d="M131 108.29L164.49 127.61L164.49 85.75L131 66.43ZM131 117.95L164.49 137.27M131 126.96L150.52 138.23"/></g><g class="ai-draft ai-draft--3"><path d="M225.86 192L181.23 166.24L181.23 88.97L225.86 114.73Z"/><path d="M230.3 189.42L225.86 192L225.86 114.73L230.3 112.15Z"/><path d="M185.67 86.39L230.3 112.15L225.86 114.73L181.23 88.97Z"/><path class="ln" d="M186.77 124.39L220.25 143.7L220.25 117.95L186.77 98.63ZM186.77 146.28L220.25 165.6M186.77 155.3L211.88 169.78"/></g></svg>
-        <h2 class="ai-box__title" id="ai-title">L’IA comme accélérateur, pas comme pilote</h2>
-        <div class="ai-box__body">
-          <div>
-            <p class="ai-box__lead">Je l’utilise au quotidien pour aller plus vite et plus loin, là où elle fait vraiment gagner du temps&nbsp;:</p>
-            <ul class="ai-uses">
-              <li>Analyser vos données de campagnes</li>
-              <li>Connecter et automatiser vos outils</li>
-              <li>Décliner plus de visuels publicitaires à tester</li>
-              <li>Développer de petits outils sur mesure</li>
-            </ul>
-          </div>
+        <div class="ai-box__text">
+          <h2 class="ai-box__title" id="ai-title">L’IA comme accélérateur, pas comme pilote</h2>
+          <p class="ai-box__lead">Je l’utilise au quotidien pour aller plus vite et plus loin, là où elle fait vraiment gagner du temps.</p>
           <p class="ai-box__note">L’IA m’assiste, les décisions restent les miennes. Et vos données restent confidentielles.</p>
+        </div>
+
+        <!-- Console : les 4 usages s'écrivent comme des demandes, chacune
+             reçoit une réponse dessinée, puis « Validé par Hugo ». Jouée une
+             fois à l'arrivée de la section (main.js, module 8). Sans JS ou
+             animations réduites : tout est affiché d'emblée. -->
+        <div class="ai-console">
+          <div class="ai-console__bar" aria-hidden="true">
+            <span class="ai-console__dots"><i></i><i></i><i></i></span>
+            <span class="ai-console__name">Session de travail</span>
+          </div>
+          <ol class="ai-console__log">
+            <li class="ai-step" style="--i: 0">
+              <span class="ai-step__ask">Analyser vos données de campagnes</span>
+              <svg class="ai-step__out ai-out--data" viewBox="0 0 132 32" aria-hidden="true"><defs><linearGradient id="ai-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--orb-4)"/><stop offset=".5" style="stop-color: var(--orb-3)"/><stop offset="1" style="stop-color: var(--orb-2)"/></linearGradient></defs><rect class="ai-bar" style="--j: 0" x=".5" y="21.5" width="10" height="10" rx="2"/><rect class="ai-bar" style="--j: 1" x="18.5" y="16.5" width="10" height="15" rx="2"/><rect class="ai-bar" style="--j: 2" x="36.5" y="19.5" width="10" height="12" rx="2"/><rect class="ai-bar" style="--j: 3" x="54.5" y="12.5" width="10" height="19" rx="2"/><rect class="ai-bar" style="--j: 4" x="72.5" y="15.5" width="10" height="16" rx="2"/><rect class="ai-bar ai-bar--hi" style="--j: 5" x="90.5" y="3.5" width="10" height="28" rx="2"/><rect class="ai-bar" style="--j: 6" x="108.5" y="10.5" width="10" height="21" rx="2"/></svg>
+            </li>
+            <li class="ai-step" style="--i: 1">
+              <span class="ai-step__ask">Connecter et automatiser vos outils</span>
+              <svg class="ai-step__out ai-out--link" viewBox="0 0 196 24" aria-hidden="true"><defs><linearGradient id="ai-link-grad" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="164" y2="0"><stop offset="0" style="stop-color: var(--orb-1)"/><stop offset=".5" style="stop-color: var(--orb-2)"/><stop offset="1" style="stop-color: var(--orb-3)"/></linearGradient></defs><path class="ai-link" style="--j: 0" pathLength="1" d="M32 12H82"/><path class="ai-link" style="--j: 1" pathLength="1" d="M114 12H164"/><g class="ai-node" style="--j: 0"><rect x=".5" y=".5" width="31" height="23" rx="6"/><text x="16" y="15.5">Ads</text></g><g class="ai-node" style="--j: 1"><rect x="82.5" y=".5" width="31" height="23" rx="6"/><text x="98" y="15.5">CRM</text></g><g class="ai-node" style="--j: 2"><rect x="164.5" y=".5" width="31" height="23" rx="6"/><text x="180" y="15.5">Mail</text></g></svg>
+            </li>
+            <li class="ai-step" style="--i: 2">
+              <span class="ai-step__ask">Décliner plus de visuels publicitaires à tester</span>
+              <svg class="ai-step__out ai-out--vis" viewBox="0 0 172 28" aria-hidden="true"><g class="ai-src"><rect x=".5" y=".5" width="27" height="27" rx="5"/><path class="ln" d="M5 22l6-7 5 5 3-3 5 5"/><circle class="ln" cx="19" cy="9" r="2.5"/></g><path class="ai-arrow ln" d="M34 14h8m-3-3 3 3-3 3"/><rect class="ai-var" style="--j: 0" x="50.5" y="5.5" width="17" height="17" rx="4"/><rect class="ai-var" style="--j: 1" x="70.5" y="5.5" width="17" height="17" rx="4"/><rect class="ai-var" style="--j: 2" x="90.5" y="5.5" width="17" height="17" rx="4"/><rect class="ai-var ai-var--hi" style="--j: 3" x="110.5" y="5.5" width="17" height="17" rx="4"/><rect class="ai-var" style="--j: 4" x="130.5" y="5.5" width="17" height="17" rx="4"/><rect class="ai-var" style="--j: 5" x="150.5" y="5.5" width="17" height="17" rx="4"/></svg>
+            </li>
+            <li class="ai-step" style="--i: 3">
+              <span class="ai-step__ask">Développer de petits outils sur mesure</span>
+              <svg class="ai-step__out ai-out--tool" viewBox="0 0 132 28" aria-hidden="true"><rect class="ai-win" x=".5" y=".5" width="111" height="27" rx="6"/><rect class="ai-field" x="8" y="8" width="44" height="4" rx="2"/><rect class="ai-field" x="8" y="16" width="30" height="4" rx="2"/><rect class="ai-btn" x="66" y="7" width="38" height="14" rx="7"/><path class="ai-cursor" d="M96 15l0 11 3-3 2.5 5 2-1-2.5-5h4.5z"/></svg>
+            </li>
+          </ol>
+          <p class="ai-console__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Validé par Hugo</p>
         </div>
       </div>
     </section>
@@ -469,7 +486,7 @@
     <!-- ===================================================================
          8. MÉTHODE (ancre #methode)
          =================================================================== -->
-    <section class="section ai-lead-out" id="methode" aria-labelledby="methode-title">
+    <section class="section" id="methode" aria-labelledby="methode-title">
       <div class="container">
         <header class="section-head">
           <h2 id="methode-title">Structurer, lancer, optimiser</h2>

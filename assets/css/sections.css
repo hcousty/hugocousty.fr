@@ -1392,206 +1392,341 @@ img.about__photo {
   }
 }
 
-/* --- L'IA : fond pastel (recette TwelveLabs) ------------------------------
-   Une bande de couleurs horizontale (vert à gauche, doré, pêche, rose à
-   droite) à 50 %, recouverte d'un voile blanc qui ne laisse voir la
-   couleur que peu à peu. Le dégradé démarre à mi-hauteur de l'À propos
-   (à peine visible), culmine au milieu de l'IA, puis s'efface dans la
-   moitié haute de la Méthode. Le voile vaut --ai-veil-join à la jonction des deux
-   sections, pour une continuité parfaite. */
-.ai-lead-in,
+/* --- L'IA : la seule section sombre du site ------------------------------
+   Bloc encre aux grands arrondis, avec une lueur Aurore discrète (couleurs
+   claires de l'orbe, à faible opacité) et le grain. Texte à gauche, console
+   à droite : les 4 usages s'écrivent comme des demandes, chacun reçoit une
+   réponse dessinée, puis « Validé par Hugo » (l'IA propose, je décide). */
 .ai-box {
-  --ai-band: linear-gradient(270deg,
-    var(--band-1) 0.8%,
-    var(--band-2) 12%,
-    var(--band-3) 24.5%,
-    var(--band-4) 100%);
-  --ai-veil-join: rgba(255, 255, 255, .6);
-}
-
-/* Moitié basse de l'À propos : la couleur apparaît très doucement ;
-   haut de la Méthode : elle s'efface de la même façon */
-.ai-lead-out {
-  --ai-band: linear-gradient(270deg,
-    var(--band-1) 0.8%,
-    var(--band-2) 12%,
-    var(--band-3) 24.5%,
-    var(--band-4) 100%);
-  --ai-veil-join: rgba(255, 255, 255, .6);
-  position: relative;
-  isolation: isolate;
-}
-
-.ai-lead-out::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 45%;
-  z-index: -1;
-  pointer-events: none;
+  margin-inline: var(--space-1);
+  border-radius: var(--contact-radius);
   background:
-    linear-gradient(to bottom, var(--ai-veil-join) 0%, var(--surface-page) 100%),
+    radial-gradient(ellipse 45% 55% at 78% 38%, rgba(157, 187, 255, .16), transparent 70%),
+    radial-gradient(ellipse 35% 45% at 92% 80%, rgba(196, 168, 255, .14), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 60% 90%, rgba(143, 216, 240, .10), transparent 70%),
     var(--grain) 0 0 / var(--grain-size),
-    var(--ai-band),
     var(--surface-page);
 }
 
-.ai-lead-in {
-  position: relative;
-  isolation: isolate;
-}
-
-.ai-lead-in::before {
-  content: "";
-  position: absolute;
-  inset: 50% 0 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(to bottom, var(--surface-page) 0%, var(--ai-veil-join) 100%),
-    var(--grain) 0 0 / var(--grain-size),
-    var(--ai-band),
-    var(--surface-page);
-}
-
-.ai-box {
-  background:
-    linear-gradient(to bottom,
-      var(--ai-veil-join) 0%,
-      transparent 40%,
-      transparent 60%,
-      var(--ai-veil-join) 100%),
-    var(--grain) 0 0 / var(--grain-size),
-    var(--ai-band),
-    var(--surface-page);
-}
-
-/* --- L'IA ------------------------------------------------------------------
-   Sur la bande pastel et son grain (ci-dessus). Le moment de la section est la scène :
-   trois visuels proposés par l'IA en pointillés gris, et celui que je
-   choisis, soulevé, en trait plein au dégradé Aurore (la couleur de la
-   section, réservée à ce qui compte). */
 .ai-box__inner {
   display: grid;
-  justify-items: center;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.ai-box__text {
+  display: grid;
   gap: var(--space-3);
-  text-align: center;
+  max-width: 30rem;
 }
 
 .ai-box__title {
-  max-width: 16em;
+  max-width: 12em;
 }
 
-.ai-scene {
-  display: block;
-  width: min(100%, 360px);
-  height: auto;
-  margin-bottom: var(--space-1);
-  overflow: visible;
-  color: var(--text-primary);
-}
-
-.ai-scene path {
-  fill: var(--surface-page);
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.ai-scene .ln {
-  fill: none;
-}
-
-/* Brouillons : pointillés gris */
-.ai-draft path {
-  stroke: var(--text-faint);
-  stroke-dasharray: 3 3;
-}
-
-/* Visuel choisi : soulevé, trait plein dégradé ; son brouillon reste en
-   dessous, en pointillés, comme une trace */
-.ai-pick {
-  transform: translateY(-12px);
-}
-
-.ai-pick path {
-  stroke: url(#ai-pick-grad);
-  stroke-width: 1.5;
-}
-
-/* Animation, une fois, à l'arrivée de la section (main.js pose is-armed
-   puis is-played). Les brouillons arrivent l'un après l'autre (fondu et
-   montée), puis le visuel choisi se soulève. Sans JS ou animations
-   réduites : l'état final, directement. */
-.ai-scene.is-armed .ai-draft {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-.ai-scene.is-armed .ai-pick {
-  opacity: 0;
-  transform: translateY(0);
-}
-
-.ai-scene.is-played .ai-draft {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 500ms var(--ease-out) var(--d, 0ms),
-    transform 500ms var(--ease-out) var(--d, 0ms);
-}
-
-.ai-draft--2 { --d: 110ms; }
-.ai-draft--3 { --d: 200ms; }
-
-.ai-scene.is-played .ai-pick {
-  opacity: 1;
-  transform: translateY(-12px);
-  transition:
-    opacity 300ms var(--ease-out) 650ms,
-    transform 450ms var(--ease-morph) 650ms;
-}
-
-.ai-box__body {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-4);
-  max-width: 40rem;
+.ai-box__lead {
   line-height: var(--leading-normal);
   color: var(--text-secondary);
 }
 
-.ai-box__lead {
-  max-width: 32rem;
-  margin-inline: auto;
-}
-
-/* Les 4 usages : une ligne chacun, séparés par des filets (comme les
-   étapes de la Méthode) */
-.ai-uses {
-  display: grid;
-  width: min(100%, 30rem);
-  margin: var(--space-3) auto 0;
-  border-top: var(--border-width-hairline) solid var(--border-mid);
-  list-style: none;
-}
-
-.ai-uses li {
-  padding-block: var(--space-15);
-  border-bottom: var(--border-width-hairline) solid var(--border-mid);
-  font-size: var(--text-lead);
-  color: var(--text-primary);
-}
-
 /* Réassurance : la phrase clé, mise en avant */
 .ai-box__note {
-  max-width: 28rem;
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--border-width-hairline) solid var(--border-mid);
   font-family: var(--font-display);
   font-size: var(--text-h3);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-heading);
   line-height: var(--leading-snug);
   color: var(--text-primary);
+}
+
+/* Mobile : titre, phrase, console, puis la phrase clé en conclusion */
+@media (max-width: 63.99em) {
+  .ai-box__inner {
+    gap: var(--space-3);
+  }
+
+  .ai-box__text {
+    display: contents;
+  }
+
+  .ai-console {
+    order: 1;
+    margin-top: var(--space-2);
+  }
+
+  .ai-box__note {
+    order: 2;
+    margin-top: var(--space-3);
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .ai-box__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-8);
+  }
+}
+
+/* Console : verre sombre, filet clair, barre de fenêtre */
+.ai-console {
+  width: 100%;
+  max-width: 34rem;
+  justify-self: center;
+  border: var(--border-width-hairline) solid rgba(255, 255, 255, .12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .035);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .6);
+}
+
+.ai-console__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-15);
+  padding: var(--space-15) var(--space-25);
+  border-bottom: var(--border-width-hairline) solid rgba(255, 255, 255, .08);
+}
+
+.ai-console__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.ai-console__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+}
+
+.ai-console__name {
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+}
+
+.ai-console__log {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-step {
+  display: grid;
+  gap: var(--space-15);
+  padding: var(--space-2) var(--space-25);
+  border-bottom: var(--border-width-hairline) solid rgba(255, 255, 255, .08);
+}
+
+/* La demande : chevron discret, texte blanc */
+.ai-step__ask {
+  position: relative;
+  display: block;
+  padding-left: 1.25em;
+  font-size: var(--text-body);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+@media (min-width: 64em) {
+  .ai-step__ask {
+    font-size: var(--text-lead);
+  }
+
+  .ai-console .ai-step__out {
+    height: 34px;
+  }
+}
+
+.ai-step__ask::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+/* La réponse : petit dessin au trait, aligné sous le texte */
+.ai-step__out {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+  margin-left: 1.25em;
+  overflow: visible;
+}
+
+.ai-step__out :is(rect, path, circle) {
+  fill: none;
+  stroke: rgba(255, 255, 255, .42);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ai-step__out text {
+  font-size: 10px;
+  font-weight: var(--weight-medium);
+  text-anchor: middle;
+  fill: var(--text-secondary);
+}
+
+/* Ce qui compte, en Aurore (version claire, lisible sur l'encre) */
+.ai-bar--hi {
+  fill: url(#ai-hi) !important;
+  stroke: none !important;
+}
+
+.ai-step__out .ai-link {
+  stroke: url(#ai-link-grad);
+  stroke-width: 1.5;
+}
+
+.ai-var--hi {
+  fill: rgba(196, 168, 255, .22) !important;
+  stroke: var(--orb-3) !important;
+  stroke-width: 1.5 !important;
+}
+
+.ai-step__out .ai-field {
+  fill: rgba(255, 255, 255, .16);
+  stroke: none;
+}
+
+.ai-step__out .ai-btn {
+  fill: var(--orb-2);
+  stroke: none;
+}
+
+.ai-step__out .ai-cursor {
+  fill: var(--surface-page);
+  stroke: var(--white);
+}
+
+.ai-bar,
+.ai-var,
+.ai-btn {
+  transform-box: fill-box;
+}
+
+.ai-bar { transform-origin: 50% 100%; }
+.ai-var,
+.ai-btn { transform-origin: 50% 50%; }
+
+/* Fin : l'humain valide */
+.ai-console__ok {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-25) var(--space-25);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.ai-console__ok svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--status-available);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Animation (une fois). main.js pose is-armed puis is-played.
+   Chaque étape démarre à --i × 800 ms : la demande s'écrit (révélée de
+   gauche à droite par pas, comme une frappe), puis sa réponse se dessine.
+   « Validé par Hugo » arrive en dernier. Sans JS ou animations réduites :
+   tout est affiché. */
+.ai-console {
+  --step: 800ms;
+}
+
+.ai-console.is-armed .ai-step__ask {
+  clip-path: inset(0 100% 0 0);
+}
+
+.ai-console.is-armed .ai-step__ask::before,
+.ai-console.is-armed .ai-step__out,
+.ai-console.is-armed .ai-console__ok {
+  opacity: 0;
+}
+
+.ai-console.is-armed .ai-bar { transform: scaleY(.15); }
+.ai-console.is-armed .ai-link { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ai-console.is-armed .ai-node { opacity: 0; }
+.ai-console.is-armed .ai-var { opacity: 0; transform: scale(.6); }
+.ai-console.is-armed .ai-btn { transform: scale(1); }
+.ai-console.is-armed .ai-cursor { opacity: 0; transform: translate(8px, 6px); }
+.ai-console.is-armed .ai-console__ok { transform: translateY(6px); }
+
+.ai-console.is-played .ai-step__ask {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 560ms steps(24, end) calc(var(--i) * var(--step));
+}
+
+.ai-console.is-played .ai-step__ask::before {
+  opacity: 1;
+  transition: opacity 120ms linear calc(var(--i) * var(--step));
+}
+
+.ai-console.is-played .ai-step__out {
+  opacity: 1;
+  transition: opacity 240ms var(--ease-out) calc(var(--i) * var(--step) + 480ms);
+}
+
+.ai-console.is-played .ai-bar {
+  transform: none;
+  transition: transform 420ms var(--ease-out) calc(var(--i) * var(--step) + 500ms + var(--j) * 35ms);
+}
+
+.ai-console.is-played .ai-node {
+  opacity: 1;
+  transition: opacity 200ms var(--ease-out) calc(var(--i) * var(--step) + 500ms + var(--j) * 140ms);
+}
+
+.ai-console.is-played .ai-link {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms var(--ease-out) calc(var(--i) * var(--step) + 560ms + var(--j) * 140ms);
+}
+
+.ai-console.is-played .ai-var {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms var(--ease-out) calc(var(--i) * var(--step) + 500ms + var(--j) * 45ms),
+    transform 360ms cubic-bezier(.34, 1.45, .64, 1) calc(var(--i) * var(--step) + 500ms + var(--j) * 45ms);
+}
+
+.ai-console.is-played .ai-cursor {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 160ms var(--ease-out) calc(var(--i) * var(--step) + 520ms),
+    transform 360ms var(--ease-out) calc(var(--i) * var(--step) + 520ms);
+}
+
+/* Le clic : le bouton s'enfonce une fois, quand le curseur arrive */
+.ai-console.is-played .ai-btn {
+  animation: ai-press 220ms var(--ease-out) calc(var(--i) * var(--step) + 900ms);
+}
+
+@keyframes ai-press {
+  50% { transform: scale(.9); }
+}
+
+.ai-console.is-played .ai-console__ok {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--ease-out) calc(4 * var(--step) + 200ms),
+    transform 320ms var(--ease-out) calc(4 * var(--step) + 200ms);
 }
 
 
@@ -1611,21 +1746,13 @@ img.about__photo {
   gap: var(--space-2);
   padding: var(--space-4) var(--space-3) var(--space-5);
   border-radius: var(--offer-radius);
-  background:
-    linear-gradient(to bottom, transparent 70%, var(--offer-fade) 100%),
-    var(--surface-card);
+  background: var(--surface-card);
 }
 
-/* Offre recommandée : dégradé pastel et grain dans le bas de la carte */
+/* Offre recommandée : même carte blanche, contour encre (pas de dégradé :
+   le dégradé Aurore est réservé aux mesures) */
 .offer--featured {
-  background:
-    linear-gradient(to bottom, var(--surface-card) 35%, transparent 60%),
-    var(--grain) 0 0 / var(--grain-size),
-    linear-gradient(to bottom,
-      var(--offer-1) 40%,
-      var(--offer-2) 70%,
-      var(--offer-3) 100%),
-    var(--surface-card); /* blanc dessous : couleurs propres sur le bloc gris */
+  box-shadow: inset 0 0 0 1.5px var(--ink-900);
 }
 
 .offer__top {
