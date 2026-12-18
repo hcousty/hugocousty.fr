@@ -6,7 +6,8 @@ Usage : python3 tools/version-prod.py _site "agences cv"
 - retire des pages HTML les blocs entre <!-- prod:retirer ... --> et
   <!-- /prod:retirer -->, et du .htaccess les lignes entre # prod:retirer
   et # /prod:retirer ;
-- s'arrête en erreur si un lien vers une page retirée subsiste.
+- s'arrête en erreur si un lien vers une page retirée subsiste, ou s'il
+  reste un champ à compléter (<span class="todo">) dans une page.
 
 Vercel publie le dépôt tel quel : la version complète reste en préprod.
 Pour publier une page plus tard : la retirer de la liste dans
@@ -47,6 +48,8 @@ for path in sorted(site.rglob("*.html")) + [site / ".htaccess"]:
             errors.append(f"{path.relative_to(site)} : lien vers /{page}/")
     if "prod:retirer" in text:
         errors.append(f"{path.relative_to(site)} : marqueur prod:retirer mal fermé")
+    if 'class="todo"' in text:
+        errors.append(f"{path.relative_to(site)} : champ à compléter (class=\"todo\")")
 
 if errors:
     print("\n".join(errors), file=sys.stderr)
