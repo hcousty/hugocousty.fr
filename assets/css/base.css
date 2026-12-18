@@ -338,9 +338,10 @@ main:has(> .hero:first-child) {
   border-color: var(--action-bg-active);
 }
 
-/* Flèche ↗ (Lucide arrow-up-right), dessinée en masque pour prendre la
-   couleur du texte. Glisse de 2 px en diagonale au survol. */
-.btn--primary::after {
+/* Flèche ↗ (Lucide arrow-up-right) : seulement sur les liens qui ouvrent un
+   autre site (LinkedIn…), pas sur les ancres de la page. Dessinée en
+   masque pour prendre la couleur du texte ; glisse de 2 px au survol. */
+.btn[target="_blank"]::after {
   content: "";
   flex: none;
   width: var(--icon-size-button);
@@ -351,11 +352,11 @@ main:has(> .hero:first-child) {
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.btn--primary:hover::after {
+.btn[target="_blank"]:hover::after {
   transform: translate(2px, -2px);
 }
 
-/* Secondaire : contour fin, fond transparent, la flèche ↗ sur les liens */
+/* Secondaire : contour fin, fond transparent */
 .btn--secondary {
   border-color: var(--text-primary);
   background: transparent;
@@ -366,20 +367,6 @@ main:has(> .hero:first-child) {
   color: var(--text-primary);
 }
 
-a.btn--secondary::after {
-  content: "";
-  flex: none;
-  width: var(--icon-size-button);
-  height: var(--icon-size-button);
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-a.btn--secondary:hover::after {
-  transform: translate(2px, -2px);
-}
 
 .btn--small {
   min-height: var(--button-height-small);
@@ -399,9 +386,7 @@ a.btn--secondary:hover::after {
   font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
   line-height: var(--leading-normal);
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -421,11 +406,9 @@ a.btn--secondary:hover::after {
   border: var(--border-width-hairline) solid var(--text-faint);
   border-radius: var(--tag-radius);
   background: transparent;
-  font-size: var(--text-label);
+  font-size: var(--text-caption);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.06em;
-  line-height: 1.6;
-  text-transform: uppercase;
+  line-height: 1.5;
   white-space: nowrap;
   color: var(--text-primary);
 }
@@ -446,8 +429,6 @@ a.btn--secondary:hover::after {
   font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   text-align: center;
 }
 
@@ -761,27 +742,8 @@ select.field__input {
   transition: background-color var(--duration-morph) var(--ease-morph);
 }
 
-/* Indisponible : point gris */
-/* « Disponible » : la pastille pulse doucement (léger halo qui s'élargit
-   puis s'efface, toutes les 2,4 s). Pas d'animation si indisponible ou
-   si les animations sont réduites. */
-.status:not(.status--off) .status__dot {
-  animation: status-pulse 2.4s var(--ease-out) infinite;
-}
-
-@keyframes status-pulse {
-  0%   { box-shadow: 0 0 0 0 var(--status-pulse); opacity: 1; }
-  50%  { opacity: .55; }
-  70%  { box-shadow: 0 0 0 6px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .status__dot {
-    animation: none !important;
-  }
-}
-
+/* Pastille fixe : le statut ne change pas en direct, rien ne clignote.
+   Indisponible : point gris. */
 .status--off .status__dot {
   background: var(--text-faint);
 }
@@ -1054,11 +1016,9 @@ select.field__input {
 }
 
 .site-footer__heading {
-  font-size: var(--text-label);
+  font-size: var(--text-body-sm);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .site-footer__col ul,
