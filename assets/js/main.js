@@ -15,6 +15,7 @@
    5. Formulaire de contact (Brevo) : envoi en arrière-plan, puis /merci/
    6. Calendrier de réservation (Cal.com) : chargé à l'approche de la section
    7. Logos clients (accueil) : bandeau qui défile en continu
+   8. Section IA (scène jouée une fois) et pictos des cartes (survol)
    …
    13. Bandeau cookies : mesure d'audience et publicité, avec accord (GTM)
 
@@ -352,82 +353,44 @@
 
 
 
-  /* 8. Section IA : lecture au fil du scroll
-     Les mots du texte s'allument un à un pendant la lecture (l'orbe, elle,
-     reste fixe). Rien ne bouge si l'utilisateur réduit les animations ; sans
-     JS, tout reste visible et immobile. */
-  const ai = document.querySelector('[data-ai]');
+  /* 8. Section IA : la scène se joue une fois, quand la section arrive
+     (trois brouillons, puis le visuel choisi qui se soulève). main.js pose
+     is-armed (état de départ) puis is-played ; le CSS fait le reste.
+     Animations réduites ou sans JS : l'état final, sans mouvement.
+     8 bis. Pictos des cartes : au survol (ordinateur), les pièces bougent
+     en CSS ; sur écran tactile, chaque picto joue ce mouvement une fois,
+     quand sa carte arrive à l'écran. */
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const aiScene = document.querySelector('.ai-scene');
 
-  if (ai && !reduceMotion.matches) {
-    const read = ai.querySelector('[data-ai-read]');
-    const words = [];
-
-    // Découpe les nœuds texte en mots (espaces insécables conservés)
-    const split = (node) => {
-      [...node.childNodes].forEach((child) => {
-        if (child.nodeType === Node.TEXT_NODE) {
-          const parts = child.textContent.split(/(\s+)/);
-          const frag = document.createDocumentFragment();
-          parts.forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part) && !/\u00a0/.test(part)) {
-              frag.appendChild(document.createTextNode(part));
-            } else {
-              const span = document.createElement('span');
-              span.className = 'ai-word';
-              span.textContent = part;
-              words.push(span);
-              frag.appendChild(span);
-            }
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === Node.ELEMENT_NODE) {
-          split(child);
-        }
-      });
-    };
-    if (read) split(read);
-
-    const clamp = (v) => Math.min(1, Math.max(0, v));
-    let ticking = false;
-
-    const update = () => {
-      const vh = window.innerHeight;
-      const r = ai.getBoundingClientRect();
-      if (read && words.length) {
-        const b = read.getBoundingClientRect();
-        // Début : haut du texte à 95 % de l'écran ; fin : centre du texte
-        // à 65 % de l'écran (tout est lisible avant d'arriver au milieu)
-        const p = clamp((vh * .95 - b.top) / (vh * .3 + b.height / 2));
-        const lit = Math.round(p * words.length);
-        words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
+  if (aiScene && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    aiScene.classList.add('is-armed');
+    const aiObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        aiObserver.disconnect();
+        aiScene.classList.add('is-played');
       }
-      ticking = false;
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    };
-
-    // N'écoute le scroll que lorsque la section est proche de l'écran
-    new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          window.addEventListener('scroll', onScroll, { passive: true });
-          update();
-        } else {
-          window.removeEventListener('scroll', onScroll);
-        }
-      });
-    }, { rootMargin: '200px 0px' }).observe(ai);
-
-    update();
+    }, { threshold: 0.5 });
+    aiObserver.observe(aiScene);
   }
 
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const isoCards = [...document.querySelectorAll('.iso-icon')]
+    .map((icon) => icon.closest('.expertise-card, .card, .gains__card'))
+    .filter(Boolean);
+
+  if (isoCards.length && !canHover.matches && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    const isoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        isoObserver.unobserve(entry.target);
+        const card = entry.target;
+        card.classList.add('is-playing');
+        window.setTimeout(() => card.classList.remove('is-playing'), 1100);
+      });
+    }, { threshold: 0.6 });
+    isoCards.forEach((card) => isoObserver.observe(card));
+  }
 
 
   /* 9. Reflet au rythme du défilement : chiffres clés (accueil) et logos

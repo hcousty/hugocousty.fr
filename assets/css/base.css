@@ -856,6 +856,24 @@ select.field__input {
   display: none;
 }
 
+/* Ouverture : fondu et légère descente depuis le bouton menu (en haut à
+   droite). Fermeture immédiate. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav.is-open {
+    transform-origin: top right;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  @starting-style {
+    .site-nav.is-open {
+      opacity: 0;
+      transform: translateY(-6px) scale(.98);
+    }
+  }
+}
+
 .site-nav__link {
   display: block;
   padding: var(--space-15) 0;

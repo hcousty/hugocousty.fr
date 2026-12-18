@@ -411,7 +411,7 @@
     <!-- ===================================================================
          6. À PROPOS (ancre #a-propos)
          =================================================================== -->
-    <section class="section ai-lead-in" id="a-propos" aria-labelledby="a-propos-title">
+    <section class="section" id="a-propos" aria-labelledby="a-propos-title">
       <div class="container about">
         <img class="about__photo" src="/assets/img/about-hugo-600.webp"
              srcset="/assets/img/about-hugo-600.webp 600w, /assets/img/about-hugo-900.webp 900w"
@@ -443,28 +443,15 @@
          contenu centré, titre en grand.
          =================================================================== -->
     <section class="section ai-box" id="ia" aria-labelledby="ai-title">
-      <div class="container ai-box__inner" data-ai>
-        <!-- Orbe IA : étincelle dessinée en SVG sur un halo aux couleurs du
-             dégradé (fixe). -->
-        <div class="ai-orb" aria-hidden="true">
-          <span class="ai-orb__halo"></span>
-          <svg class="ai-orb__spark" viewBox="0 0 24 24">
-            <defs>
-              <linearGradient id="ai-spark-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" style="stop-color: var(--stat-1)"/>
-                <stop offset=".4" style="stop-color: var(--stat-2)"/>
-                <stop offset=".7" style="stop-color: var(--stat-3)"/>
-                <stop offset="1" style="stop-color: var(--stat-4)"/>
-              </linearGradient>
-            </defs>
-            <path d="M12 0C12.8 9.2 14.8 11.2 24 12C14.8 12.8 12.8 14.8 12 24C11.2 14.8 9.2 12.8 0 12C9.2 11.2 11.2 9.2 12 0Z"/>
-          </svg>
-          <svg class="ai-orb__spark ai-orb__spark--small" viewBox="0 0 24 24"><path d="M12 0C12.8 9.2 14.8 11.2 24 12C14.8 12.8 12.8 14.8 12 24C11.2 14.8 9.2 12.8 0 12C9.2 11.2 11.2 9.2 12 0Z"/></svg>
-          <svg class="ai-orb__spark ai-orb__spark--tiny" viewBox="0 0 24 24"><path d="M12 0C12.8 9.2 14.8 11.2 24 12C14.8 12.8 12.8 14.8 12 24C11.2 14.8 9.2 12.8 0 12C9.2 11.2 11.2 9.2 12 0Z"/></svg>
-        </div>
+      <div class="container ai-box__inner">
+        <!-- Scène IA : l'IA propose trois visuels (en pointillés), je choisis
+             celui qui part (il se soulève, en trait plein dégradé). Jouée une
+             fois à l'arrivée de la section (main.js, module 8). Généré par
+             tools/iso-icons.py. -->
+        <svg class="ai-scene" viewBox="0 0 300 200" role="img" aria-label="Trois visuels proposés par l’IA, en pointillés ; celui que je choisis se soulève"><defs><linearGradient id="ai-pick-grad" gradientUnits="userSpaceOnUse" x1="125.47" y1="54.2" x2="174.53" y2="159.8"><stop offset="0" style="stop-color: var(--stat-1)"/><stop offset=".4" style="stop-color: var(--stat-2)"/><stop offset=".7" style="stop-color: var(--stat-3)"/><stop offset="1" style="stop-color: var(--stat-4)"/></linearGradient></defs><g class="ai-draft ai-draft--1"><path d="M114.33 127.61L69.7 101.85L69.7 24.58L114.33 50.33Z"/><path d="M118.77 125.03L114.33 127.61L114.33 50.33L118.77 47.76Z"/><path d="M74.14 22L118.77 47.76L114.33 50.33L69.7 24.58Z"/><path class="ln" d="M75.24 66.43L108.72 85.75L108.72 53.55L75.24 34.23ZM75.24 81.89L108.72 101.2M75.24 90.9L94.75 102.17"/></g><g class="ai-draft ai-draft--2"><path d="M170.09 159.8L125.47 134.05L125.47 56.77L170.09 82.53Z"/><path d="M174.53 157.23L170.09 159.8L170.09 82.53L174.53 79.95Z"/><path d="M129.91 54.2L174.53 79.95L170.09 82.53L125.47 56.77Z"/><path class="ln" d="M131 108.29L164.49 127.61L164.49 85.75L131 66.43ZM131 117.95L164.49 137.27M131 126.96L150.52 138.23"/></g><g class="ai-pick"><path d="M170.09 159.8L125.47 134.05L125.47 56.77L170.09 82.53Z"/><path d="M174.53 157.23L170.09 159.8L170.09 82.53L174.53 79.95Z"/><path d="M129.91 54.2L174.53 79.95L170.09 82.53L125.47 56.77Z"/><path class="ln" d="M131 108.29L164.49 127.61L164.49 85.75L131 66.43ZM131 117.95L164.49 137.27M131 126.96L150.52 138.23"/></g><g class="ai-draft ai-draft--3"><path d="M225.86 192L181.23 166.24L181.23 88.97L225.86 114.73Z"/><path d="M230.3 189.42L225.86 192L225.86 114.73L230.3 112.15Z"/><path d="M185.67 86.39L230.3 112.15L225.86 114.73L181.23 88.97Z"/><path class="ln" d="M186.77 124.39L220.25 143.7L220.25 117.95L186.77 98.63ZM186.77 146.28L220.25 165.6M186.77 155.3L211.88 169.78"/></g></svg>
         <h2 class="ai-box__title" id="ai-title">L’IA comme accélérateur, pas comme pilote</h2>
         <div class="ai-box__body">
-          <div data-ai-read>
+          <div>
             <p class="ai-box__lead">Je l’utilise au quotidien pour aller plus vite et plus loin, là où elle fait vraiment gagner du temps&nbsp;:</p>
             <ul class="ai-uses">
               <li>Analyser vos données de campagnes</li>
@@ -482,7 +469,7 @@
     <!-- ===================================================================
          8. MÉTHODE (ancre #methode)
          =================================================================== -->
-    <section class="section ai-lead-out" id="methode" aria-labelledby="methode-title">
+    <section class="section" id="methode" aria-labelledby="methode-title">
       <div class="container">
         <header class="section-head">
           <h2 id="methode-title">Structurer, lancer, optimiser</h2>

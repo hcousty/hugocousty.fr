@@ -202,4 +202,57 @@ coins=[cylinder(14,5,2.6,0,0.9),cylinder(14,5,2.6,1.2,2.1)]
 groups=[('iso-sheet',sheet+fold,lines),('iso-coin iso-coin--1',coins[0],()),('iso-coin iso-coin--2',coins[1],())]
 icons['invoice']=render('invoice',groups)
 
+
+# ---------- Section IA : trois brouillons proposés, un visuel choisi ----------
+def ai_scene(W=300, H=200, pad=8):
+    # 3 visuels publicitaires debout, côte à côte (face avant y = 0.8)
+    def card(x0, variant):
+        b=box(x0,0,0,x0+8,0.8,12); f=0.8
+        if variant==0:   img=(1,6,7,11)
+        elif variant==1: img=(1,4.5,7,11)
+        else:            img=(1,7,7,11)
+        ln=[poly([P(x0+img[0],f,img[1]),P(x0+img[2],f,img[1]),P(x0+img[2],f,img[3]),P(x0+img[0],f,img[3])])]
+        ys=[3.6,2.2] if variant!=1 else [3,1.6]
+        ln.append(line(P(x0+1,f,ys[0]),P(x0+7,f,ys[0])))
+        ln.append(line(P(x0+1,f,ys[1]),P(x0+4.5 if variant!=2 else x0+5.5,f,ys[1])))
+        return b, ln
+    cards=[card(0,0),card(10,1),card(20,2)]
+    import re
+    nums=[]
+    for b,l in cards:
+        for d in b+l: nums+=[float(v) for v in re.findall(r'-?\d+\.?\d*', d)]
+    xs=nums[0::2]; ys=nums[1::2]
+    minx,maxx,miny,maxy=min(xs),max(xs),min(ys),max(ys)
+    sc=min((W-2*pad)/(maxx-minx),(H-2*pad-14)/(maxy-miny))
+    ox=pad+((W-2*pad)-(maxx-minx)*sc)/2-minx*sc
+    oy=pad+14+((H-2*pad-14)-(maxy-miny)*sc)/2-miny*sc   # 14 px de marge en haut : place pour le visuel soulevé
+    def tr(d):
+        out=[];vals=re.findall(r'[ML]|Z|-?\d+\.?\d*', d);i=0
+        res=''
+        k=0;toks=re.findall(r'[MLZ]|-?\d+\.?\d*', d)
+        nums2=[];cmd=''
+        j=0
+        while j<len(toks):
+            t=toks[j]
+            if t in 'MLZ':
+                res+=t; j+=1; continue
+            x=float(toks[j])*sc+ox; y=float(toks[j+1])*sc+oy
+            res+=fmt(x)+' '+fmt(y)+' '; j+=2
+        return res.replace(' L','L').replace(' Z','Z').strip()
+    def g(cls, b, l):
+        s='<g class="%s">'%cls
+        for d in b: s+='<path d="%s"/>'%tr(d)
+        s+='<path class="ln" d="%s"/>'%''.join(tr(d) for d in l)
+        return s+'</g>'
+    # dégradé Aurore du visuel choisi, calé sur sa boîte
+    cb=[float(v) for d in cards[1][0] for v in re.findall(r'-?\d+\.?\d*', d)]
+    cx=[v*sc+ox for v in cb[0::2]]; cy=[v*sc+oy for v in cb[1::2]]
+    grad=('<defs><linearGradient id="ai-pick-grad" gradientUnits="userSpaceOnUse" x1="%s" y1="%s" x2="%s" y2="%s">'
+          '<stop offset="0" style="stop-color: var(--stat-1)"/><stop offset=".4" style="stop-color: var(--stat-2)"/>'
+          '<stop offset=".7" style="stop-color: var(--stat-3)"/><stop offset="1" style="stop-color: var(--stat-4)"/>'
+          '</linearGradient></defs>')%(fmt(min(cx)),fmt(min(cy)),fmt(max(cx)),fmt(max(cy)))
+    body=(grad+g('ai-draft ai-draft--1',*cards[0])+g('ai-draft ai-draft--2',*cards[1])
+          +g('ai-pick',*cards[1])+g('ai-draft ai-draft--3',*cards[2]))
+    return ('<svg class="ai-scene" viewBox="0 0 %d %d" role="img" aria-label="Trois visuels proposés par l’IA, en pointillés ; celui que je choisis se soulève">%s</svg>'%(W,H,body))
+icons['ai']=ai_scene()
 json.dump(icons, open(sys.argv[1],'w'), ensure_ascii=False, indent=1)
