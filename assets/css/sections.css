@@ -1946,7 +1946,10 @@ img.about__photo {
   font-size: var(--text-body-sm);
 }
 
-/* Icône dans une pastille ronde grise : repère discret, monochrome */
+/* Icône dans une pastille ronde grise : repère discret, monochrome.
+   Même pastille sur les cartes Expertises (accueil et agences) et sur les
+   cartes « Ce que vous y gagnez ». Icônes Lucide, trait 1,75, 22 px. */
+.card-icon,
 .gains__icon {
   box-sizing: content-box;
   width: 22px;
@@ -1956,6 +1959,12 @@ img.about__photo {
   border-radius: var(--radius-pill);
   background: var(--surface-sunken);
   color: var(--text-primary);
+}
+
+/* Dans les cartes Expertises, l'écart de la carte (gap) suffit : l'icône
+   reste groupée avec son titre */
+.card-icon {
+  margin-bottom: var(--space-05);
 }
 
 /* Grande carte 1 : le délai en chiffre, en dégradé « Aurore » comme les
