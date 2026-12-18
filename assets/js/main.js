@@ -386,7 +386,7 @@
         isoObserver.unobserve(entry.target);
         const card = entry.target;
         card.classList.add('is-playing');
-        window.setTimeout(() => card.classList.remove('is-playing'), 1100);
+        window.setTimeout(() => card.classList.remove('is-playing'), 1500);
       });
     }, { threshold: 0.6 });
     isoCards.forEach((card) => isoObserver.observe(card));

@@ -1392,8 +1392,81 @@ img.about__photo {
   }
 }
 
+/* --- L'IA : fond pastel (recette TwelveLabs) ------------------------------
+   Une bande de couleurs horizontale (vert à gauche, doré, pêche, rose à
+   droite) à 50 %, recouverte d'un voile blanc qui ne laisse voir la
+   couleur que peu à peu. Le dégradé démarre à mi-hauteur de l'À propos
+   (à peine visible), culmine au milieu de l'IA, puis s'efface dans la
+   moitié haute de la Méthode. Le voile vaut --ai-veil-join à la jonction des deux
+   sections, pour une continuité parfaite. */
+.ai-lead-in,
+.ai-box {
+  --ai-band: linear-gradient(270deg,
+    var(--band-1) 0.8%,
+    var(--band-2) 12%,
+    var(--band-3) 24.5%,
+    var(--band-4) 100%);
+  --ai-veil-join: rgba(255, 255, 255, .6);
+}
+
+/* Moitié basse de l'À propos : la couleur apparaît très doucement ;
+   haut de la Méthode : elle s'efface de la même façon */
+.ai-lead-out {
+  --ai-band: linear-gradient(270deg,
+    var(--band-1) 0.8%,
+    var(--band-2) 12%,
+    var(--band-3) 24.5%,
+    var(--band-4) 100%);
+  --ai-veil-join: rgba(255, 255, 255, .6);
+  position: relative;
+  isolation: isolate;
+}
+
+.ai-lead-out::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 45%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--ai-veil-join) 0%, var(--surface-page) 100%),
+    var(--grain) 0 0 / var(--grain-size),
+    var(--ai-band),
+    var(--surface-page);
+}
+
+.ai-lead-in {
+  position: relative;
+  isolation: isolate;
+}
+
+.ai-lead-in::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--surface-page) 0%, var(--ai-veil-join) 100%),
+    var(--grain) 0 0 / var(--grain-size),
+    var(--ai-band),
+    var(--surface-page);
+}
+
+.ai-box {
+  background:
+    linear-gradient(to bottom,
+      var(--ai-veil-join) 0%,
+      transparent 40%,
+      transparent 60%,
+      var(--ai-veil-join) 100%),
+    var(--grain) 0 0 / var(--grain-size),
+    var(--ai-band),
+    var(--surface-page);
+}
+
 /* --- L'IA ------------------------------------------------------------------
-   Fond calme (plus de bande pastel). Le moment de la section est la scène :
+   Sur la bande pastel et son grain (ci-dessus). Le moment de la section est la scène :
    trois visuels proposés par l'IA en pointillés gris, et celui que je
    choisis, soulevé, en trait plein au dégradé Aurore (la couleur de la
    section, réservée à ce qui compte). */
@@ -1538,13 +1611,21 @@ img.about__photo {
   gap: var(--space-2);
   padding: var(--space-4) var(--space-3) var(--space-5);
   border-radius: var(--offer-radius);
-  background: var(--surface-card);
+  background:
+    linear-gradient(to bottom, transparent 70%, var(--offer-fade) 100%),
+    var(--surface-card);
 }
 
-/* Offre recommandée : même carte blanche, contour encre (pas de dégradé :
-   le dégradé Aurore est réservé aux mesures) */
+/* Offre recommandée : dégradé pastel et grain dans le bas de la carte */
 .offer--featured {
-  box-shadow: inset 0 0 0 1.5px var(--ink-900);
+  background:
+    linear-gradient(to bottom, var(--surface-card) 35%, transparent 60%),
+    var(--grain) 0 0 / var(--grain-size),
+    linear-gradient(to bottom,
+      var(--offer-1) 40%,
+      var(--offer-2) 70%,
+      var(--offer-3) 100%),
+    var(--surface-card); /* blanc dessous : couleurs propres sur le bloc gris */
 }
 
 .offer__top {
@@ -1936,11 +2017,16 @@ img.about__photo {
 
 /* Pièces des pictos : elles bougent au survol de la carte (ordinateur)
    ou une fois quand la carte arrive à l'écran (tactile : main.js pose
-   is-playing). 3 à 4 px de mouvement, 260 ms, légèrement échelonné.
-   Valeurs en unités du dessin (environ 3 px à l'écran). */
+   is-playing). Mouvement franc (6 à 9 px à l'écran), avec un léger
+   dépassement en fin de course pour donner du ressort, et des pièces qui
+   partent l'une après l'autre. Valeurs en unités du dessin. */
+.iso-icon {
+  --iso-ease: cubic-bezier(.34, 1.45, .64, 1); /* ease-out avec léger rebond */
+}
+
 .iso-icon g g,
 .iso-icon g[class] {
-  transition: transform 260ms var(--ease-out) var(--d, 0ms);
+  transition: transform 460ms var(--iso-ease) var(--d, 0ms);
 }
 
 .iso-bar {
@@ -1948,41 +2034,47 @@ img.about__photo {
   transform-origin: 50% 100%;
 }
 
-.iso-client--2, .iso-block--2, .iso-bar--2, .iso-knob--2, .iso-tier--2 { --d: 40ms; }
-.iso-client--3, .iso-block--3, .iso-bar--3, .iso-knob--3, .iso-tier--3 { --d: 70ms; }
+.iso-client--2, .iso-block--2, .iso-bar--2, .iso-knob--2, .iso-tier--2, .iso-card--2 { --d: 70ms; }
+.iso-client--3, .iso-block--3, .iso-bar--3, .iso-knob--3, .iso-tier--3, .iso-card--3 { --d: 130ms; }
 
 .is-playing .iso-client,
 .is-playing .iso-block,
 .is-playing .iso-card--1,
+.is-playing .iso-card--2,
 .is-playing .iso-bar,
 .is-playing .iso-knob,
 .is-playing .iso-tier,
 .is-playing .iso-ab--b,
 .is-playing .iso-shackle,
 .is-playing .iso-page--right,
+.is-playing .iso-coin--1,
 .is-playing .iso-coin--2 {
   transform: var(--move);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.expertise-card, .card, .gains__card):hover :is(.iso-client, .iso-block, .iso-card--1, .iso-bar, .iso-knob, .iso-tier, .iso-ab--b, .iso-shackle, .iso-page--right, .iso-coin--2) {
+  :is(.expertise-card, .card, .gains__card):hover :is(.iso-client, .iso-block, .iso-card--1, .iso-card--2, .iso-bar, .iso-knob, .iso-tier, .iso-ab--b, .iso-shackle, .iso-page--right, .iso-coin--1, .iso-coin--2) {
     transform: var(--move);
   }
 }
 
-.iso-client    { --move: translate(-1.1px, -.65px); }    /* les clients glissent vers l'aimant */
-.iso-block     { --move: translate(-.9px, .5px); }       /* les blocs sortent de la fenêtre */
-.iso-card--1   { --move: translate(1.3px, .75px); }      /* la fiche du dessus sort de la pile */
-.iso-bar       { --move: scaleY(1.14); }                 /* les barres grandissent */
-.iso-knob--1   { --move: translate(1.3px, .75px); }      /* les curseurs glissent */
-.iso-knob--2   { --move: translate(-1.3px, -.75px); }
-.iso-knob--3   { --move: translate(.9px, .5px); }
-.iso-tier--2   { --move: translateY(-.5px); }            /* les niveaux se séparent */
-.iso-tier--3   { --move: translateY(-1.1px); }
-.iso-ab--b     { --move: translateY(-1.2px); }           /* le visuel B se soulève */
-.iso-shackle   { --move: translateY(-.9px); }            /* l'anse du cadenas s'ouvre */
-.iso-page--right { --move: translateY(-.5px); }          /* la page se lève */
-.iso-coin--2   { --move: translateY(-1.2px); }           /* la pièce du dessus monte */
+.iso-client--1 { --move: translate(-3.4px, -1.9px); }   /* les clients filent vers l'aimant */
+.iso-client--2 { --move: translate(-3px, -1.7px); }
+.iso-client--3 { --move: translate(-2.6px, -1.5px); }
+.iso-block     { --move: translate(-2.6px, 1.5px); }     /* les blocs sortent de la fenêtre */
+.iso-card--1   { --move: translate(4px, 2.3px); }        /* les fiches s'étalent */
+.iso-card--2   { --move: translate(2px, 1.15px); }
+.iso-bar       { --move: scaleY(1.4); }                  /* les barres grandissent */
+.iso-knob--1   { --move: translate(3.8px, 2.2px); }      /* les curseurs glissent */
+.iso-knob--2   { --move: translate(-3.8px, -2.2px); }
+.iso-knob--3   { --move: translate(2.6px, 1.5px); }
+.iso-tier--2   { --move: translateY(-2px); }             /* les niveaux se séparent */
+.iso-tier--3   { --move: translateY(-4.4px); }
+.iso-ab--b     { --move: translateY(-4px); }             /* le visuel B se soulève */
+.iso-shackle   { --move: translateY(-3.2px); }           /* l'anse du cadenas s'ouvre */
+.iso-page--right { --move: translateY(-2.4px); }         /* la page se lève */
+.iso-coin--1   { --move: translateY(-1.6px); }           /* les pièces montent */
+.iso-coin--2   { --move: translateY(-4px); }
 
 @media (prefers-reduced-motion: reduce) {
   .iso-icon g g,
@@ -1990,7 +2082,7 @@ img.about__photo {
     transition: none;
   }
 
-  :is(.expertise-card, .card, .gains__card) :is(.iso-client, .iso-block, .iso-card--1, .iso-bar, .iso-knob, .iso-tier, .iso-ab--b, .iso-shackle, .iso-page--right, .iso-coin--2) {
+  :is(.expertise-card, .card, .gains__card) :is(.iso-client, .iso-block, .iso-card--1, .iso-card--2, .iso-bar, .iso-knob, .iso-tier, .iso-ab--b, .iso-shackle, .iso-page--right, .iso-coin--1, .iso-coin--2) {
     transform: none !important;
   }
 }
