@@ -132,7 +132,7 @@ img.hero__photo {
   object-position: 50% 0%;
 }
 
-/* Photo de travail (version OVH) : verticale, de dos devant les écrans.
+/* Photo de travail : verticale, de dos devant les écrans.
    On garde le profil et le haut de l'écran de code, et on l'assombrit
    (écrans très clairs derrière le titre blanc) */
 img.hero__photo--travail {

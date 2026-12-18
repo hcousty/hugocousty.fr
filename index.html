@@ -106,28 +106,15 @@
          1. HERO
          Photo plein écran (léger retrait, coins arrondis), texte posé dessus
          sans fond. Un voile encre en bas de la photo assure la lisibilité.
-         Photo en 3 tailles (900, 1400, 2000 px), sans loading="lazy" :
+         Photo en 3 tailles (800, 1200, 1600 px), sans loading="lazy" :
          c'est la plus grande image visible au chargement.
          =================================================================== -->
-    <!-- Deux photos selon le site :
-         - Vercel (préprod) : photo d'ambiance, à revoir ;
-         - OVH (hugocousty.fr) : photo de travail en noir et blanc. Elle est
-           en commentaire ci-dessous ; tools/version-prod.py la décommente
-           et retire la photo de préprod. -->
     <section class="hero hero--center" id="top" aria-labelledby="hero-title" data-theme="inverse">
       <div class="hero__media">
-        <!-- prod:retirer : photo de préprod -->
-        <img class="hero__photo" src="/assets/img/hero-hugo-1400.webp"
-             srcset="/assets/img/hero-hugo-900.webp 900w, /assets/img/hero-hugo-1400.webp 1400w, /assets/img/hero-hugo-2000.webp 2000w"
-             sizes="100vw" width="2000" height="1335" fetchpriority="high"
-             alt="Hugo Cousty, souriant, au travail devant son ordinateur portable">
-        <!-- /prod:retirer -->
-        <!-- prod:ajouter
         <img class="hero__photo hero__photo--travail" src="/assets/img/hero-travail-1200.webp"
              srcset="/assets/img/hero-travail-800.webp 800w, /assets/img/hero-travail-1200.webp 1200w, /assets/img/hero-travail-1600.webp 1600w"
              sizes="100vw" width="1600" height="2000" fetchpriority="high"
              alt="Au travail, de dos, devant deux écrans et un ordinateur portable">
-        /prod:ajouter -->
       </div>
 
       <div class="hero__body">
