@@ -50,10 +50,10 @@
   <link rel="preload" href="/assets/fonts/Switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Switzer-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261218k">
-  <link rel="stylesheet" href="/assets/css/base.css?v=20261218k">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=20261218k">
-  <script src="/assets/js/main.js?v=20261218k" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261218l">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261218l">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=20261218l">
+  <script src="/assets/js/main.js?v=20261218l" defer></script>
 </head>
 <body>
 
@@ -78,13 +78,11 @@
     <!-- ===================================================================
          1. HERO — même composant que l'accueil : photo plein écran, texte dessus
          =================================================================== -->
-    <section class="hero hero--center" id="top" aria-labelledby="hero-title" data-theme="inverse">
-      <div class="hero__media">
-        <img class="hero__photo" src="/assets/img/hero-hugo-1400.webp"
-             srcset="/assets/img/hero-hugo-900.webp 900w, /assets/img/hero-hugo-1400.webp 1400w, /assets/img/hero-hugo-2000.webp 2000w"
-             sizes="100vw" width="2000" height="1335" fetchpriority="high"
-             alt="Hugo Cousty, souriant, au travail devant son ordinateur portable">
-      </div>
+    <section class="hero hero--center hero--plain" id="top" aria-labelledby="hero-title" data-theme="inverse">
+      <!-- Hero provisoire, sans photo : fond encre et halos Aurore (sections.css,
+           .hero--plain). Pour remettre une photo : retirer hero--plain de la
+           section et remettre l'<img class="hero__photo"> dans .hero__media. -->
+      <div class="hero__media" aria-hidden="true"></div>
 
       <div class="hero__body">
         <div class="hero__panel">

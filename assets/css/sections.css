@@ -293,6 +293,35 @@ img.hero__photo {
 }
 
 
+/* Hero provisoire sans photo (.hero--plain) : fond à l'encre du site,
+   halos Aurore en haut, comme la section IA mais un ton plus présents.
+   Le texte se centre dans la hauteur ; le hero laisse dépasser la suite
+   de la page pour inviter à défiler. */
+.hero--plain {
+  min-height: clamp(34rem, 80svh, 52rem);
+}
+
+.hero--plain .hero__media {
+  background:
+    radial-gradient(ellipse 50% 45% at 22% 18%, rgba(143, 216, 240, .16), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 50% 6%, rgba(157, 187, 255, .18), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 80% 20%, rgba(196, 168, 255, .16), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 92% 46%, rgba(255, 179, 207, .08), transparent 70%),
+    var(--ink-900);
+  border-radius: 0 0 var(--contact-radius) var(--contact-radius); /* comme le haut de la section Contact */
+}
+
+.hero--plain .hero__media::before,
+.hero--plain .hero__media::after {
+  content: none;
+}
+
+.hero--plain .hero__body {
+  align-self: center;
+  padding-top: calc(var(--header-height-top) + var(--space-6));
+  padding-bottom: var(--space-8);
+}
+
 /* Survol des cartes (souris uniquement) : la carte monte de 2 px avec une
    ombre très douce. Désactivé si les animations sont réduites. */
 .expertise-card,
