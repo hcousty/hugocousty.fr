@@ -1480,8 +1480,7 @@ img.about__photo {
     radial-gradient(ellipse 45% 55% at 78% 38%, rgba(157, 187, 255, .16), transparent 70%),
     radial-gradient(ellipse 35% 45% at 92% 80%, rgba(196, 168, 255, .14), transparent 70%),
     radial-gradient(ellipse 40% 40% at 60% 90%, rgba(143, 216, 240, .10), transparent 70%),
-    var(--grain) 0 0 / var(--grain-size),
-    var(--surface-page);
+    var(--surface-page); /* encre du site : pas de grain ici, il éclaircissait le fond en gris */
 }
 
 .ai-box__inner {
