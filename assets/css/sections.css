@@ -1054,58 +1054,34 @@ ul.expertise-cards {
   }
 }
 
-/* Compteur à molettes (main.js, module 9) : chaque chiffre est une molette
-   de 10 crans qui fait un tour et s'arrête sur sa valeur. Par défaut la
-   molette montre la valeur finale ; is-armed la met au départ, is-played
-   la lance. Seul transform bouge. Le dégradé est posé sur chaque morceau
-   et recalé par --x pour rester continu sur toute la valeur. */
-.odo {
-  display: inline-block;
-  vertical-align: top;
-  height: calc(var(--leading-tight) * 1em);
-  margin-right: -0.12em;
-  /* coupe en haut et en bas, laisse déborder sur les côtés */
-  clip-path: inset(0 -0.2em);
+/* Apparition des chiffres clés (main.js, module 9) : la valeur monte
+   d'une fente (masque ouvert par le bas, en même temps qu'elle glisse de
+   0,4em), puis le libellé arrive en fondu. Une fois, en vague : --stat-delay
+   par chiffre. Seuls clip-path, transform et opacity bougent. */
+.stat.is-armed .stat__value {
+  clip-path: inset(100% -0.2em -0.2em -0.2em);
+  transform: translateY(0.4em);
 }
 
-.odo__strip {
-  display: block;
-  padding-right: 0.12em;
-  transform: translateY(calc(var(--leading-tight) * -9em));
+.stat.is-armed .stat__label {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
-.odo__strip > span {
-  display: block;
-  height: calc(var(--leading-tight) * 1em);
-}
-
-.odo-text {
-  padding-right: 0.12em;
-  margin-right: -0.12em;
-}
-
-.stats.is-armed .odo__strip {
+.stat.is-played .stat__value {
+  clip-path: inset(-0.2em -0.2em -0.2em -0.2em);
   transform: none;
+  transition:
+    clip-path 900ms var(--ease-reveal) var(--stat-delay, 0ms),
+    transform 900ms var(--ease-reveal) var(--stat-delay, 0ms);
 }
 
-.stats.is-played .odo__strip {
-  transform: translateY(calc(var(--leading-tight) * -9em));
-  transition: transform 1400ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 120ms + var(--j, 0) * 70ms);
-}
-
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .stat__value.is-odo {
-    background: none;
-  }
-
-  .is-odo .odo__strip,
-  .is-odo .odo-text {
-    background: linear-gradient(90deg, var(--stat-1), var(--stat-2) 38%, var(--stat-3) 68%, var(--stat-4))
-      calc(var(--x, 0px) * -1) 0 / var(--odo-w, 100%) 100% no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+.stat.is-played .stat__label {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms var(--ease-reveal) calc(var(--stat-delay, 0ms) + 260ms),
+    transform 600ms var(--ease-reveal) calc(var(--stat-delay, 0ms) + 260ms);
 }
 
 .stat__label {
@@ -2607,11 +2583,10 @@ img.about__photo {
   fill: none;
 }
 
-/* Pièces des pictos : elles bougent au survol de la carte (ordinateur)
-   ou une fois quand la carte arrive à l'écran (tactile : main.js pose
-   is-playing). Mouvement franc (6 à 9 px à l'écran), avec un léger
-   dépassement en fin de course pour donner du ressort, et des pièces qui
-   partent l'une après l'autre. Valeurs en unités du dessin. */
+/* Pièces des pictos : elles bougent au survol de la carte (ordinateur).
+   Mouvement franc (6 à 9 px à l'écran), avec un léger dépassement en fin
+   de course pour donner du ressort, et des pièces qui partent l'une après
+   l'autre. Valeurs en unités du dessin. */
 .iso-icon {
   --iso-ease: cubic-bezier(.34, 1.45, .64, 1); /* ease-out avec léger rebond */
 }
@@ -2628,21 +2603,6 @@ img.about__photo {
 
 .iso-client--2, .iso-block--2, .iso-bar--2, .iso-knob--2, .iso-tier--2, .iso-card--2 { --d: 70ms; }
 .iso-client--3, .iso-block--3, .iso-bar--3, .iso-knob--3, .iso-tier--3, .iso-card--3 { --d: 130ms; }
-
-.is-playing .iso-client,
-.is-playing .iso-block,
-.is-playing .iso-card--1,
-.is-playing .iso-card--2,
-.is-playing .iso-bar,
-.is-playing .iso-knob,
-.is-playing .iso-tier,
-.is-playing .iso-ab--b,
-.is-playing .iso-shackle,
-.is-playing .iso-page--right,
-.is-playing .iso-coin--1,
-.is-playing .iso-coin--2 {
-  transform: var(--move);
-}
 
 @media (hover: hover) and (pointer: fine) {
   :is(.expertise-card, .card, .gains__card):hover :is(.iso-client, .iso-block, .iso-card--1, .iso-card--2, .iso-bar, .iso-knob, .iso-tier, .iso-ab--b, .iso-shackle, .iso-page--right, .iso-coin--1, .iso-coin--2) {
@@ -2667,6 +2627,33 @@ img.about__photo {
 .iso-page--right { --move: translateY(-2.4px); }         /* la page se lève */
 .iso-coin--1   { --move: translateY(-1.6px); }           /* les pièces montent */
 .iso-coin--2   { --move: translateY(-4px); }
+
+/* Construction des pictos à l'affichage (main.js : iso-armed, puis
+   iso-built quand le picto est bien dans l'écran). Le socle se pose, puis
+   chaque pièce descend de quelques pixels et se pose à son tour (--k :
+   rang de la pièce, --card-delay : rang de la carte dans la vague). Les
+   barres poussent depuis le socle. On passe par translate, scale et
+   opacity, indépendants de transform : le survol reste libre. */
+.iso-armed .iso-icon > g > g {
+  opacity: 0;
+  translate: 0 -3px;
+}
+
+.iso-armed .iso-icon > g > .iso-bar {
+  translate: none;
+  scale: 1 0.15;
+}
+
+.iso-built .iso-icon > g > g {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  transition:
+    transform 460ms var(--iso-ease) var(--d, 0ms),
+    opacity 420ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms),
+    translate 700ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms),
+    scale 700ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .iso-icon g g,

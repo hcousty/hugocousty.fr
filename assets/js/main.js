@@ -530,113 +530,54 @@
     aiObserver.observe(aiScene);
   }
 
-  const isoIcons = [...document.querySelectorAll('.iso-icon')]
-    .filter((icon) => icon.closest('.expertise-card, .card, .gains__card'));
+  /* Pictos isométriques des cartes : ils se construisent à l'affichage,
+     une fois. Le socle d'abord, puis chaque pièce se pose l'une après
+     l'autre ; les cartes qui arrivent ensemble (une ligne de 4 sur
+     ordinateur) partent en vague. Le survol garde son mouvement à part
+     (CSS). Sans JS ou animations réduites : pictos affichés tels quels. */
+  const isoCards = [...document.querySelectorAll('.expertise-card, .card, .gains__card')]
+    .filter((card) => card.querySelector('.iso-icon'));
 
-  if (isoIcons.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
-    // On observe le picto lui-même : il joue quand il est bien dans l'écran
-    // (au-dessus du dernier quart), une fois par passage. Les pictos qui
-    // arrivent ensemble (une ligne de 4 sur ordinateur) partent en vague.
+  if (isoCards.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    isoCards.forEach((card) => {
+      card.querySelectorAll('.iso-icon > g > g').forEach((piece, k) => {
+        piece.style.setProperty('--k', k);
+      });
+      card.classList.add('iso-armed');
+    });
+
     const isoObserver = new IntersectionObserver((entries) => {
       entries
         .filter((entry) => entry.isIntersecting)
         .forEach((entry, i) => {
           const card = entry.target.closest('.expertise-card, .card, .gains__card');
-          if (card.dataset.isoPlayed) return;
-          card.dataset.isoPlayed = '1';
-          window.setTimeout(() => {
-            card.classList.add('is-playing');
-            window.setTimeout(() => card.classList.remove('is-playing'), 1400);
-          }, i * 120);
+          isoObserver.unobserve(entry.target);
+          card.style.setProperty('--card-delay', `${[0, 170, 320, 450][i] ?? i * 120}ms`);
+          card.classList.add('iso-built');
         });
-      entries
-        .filter((entry) => !entry.isIntersecting)
-        .forEach((entry) => {
-          // Sorti de l'écran : il pourra rejouer au prochain passage
-          const card = entry.target.closest('.expertise-card, .card, .gains__card');
-          if (!card.classList.contains('is-playing')) delete card.dataset.isoPlayed;
-        });
-    }, { threshold: 1, rootMargin: '0px 0px -25% 0px' });
-    isoIcons.forEach((icon) => isoObserver.observe(icon));
+    }, { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
+    // On observe le picto (bien dans l'écran), la carte reçoit la classe
+    isoCards.forEach((card) => isoObserver.observe(card.querySelector('.iso-icon')));
   }
 
 
-  /* 9. Chiffres clés : compteur à molettes, joué une fois. Chaque chiffre
-     devient une petite molette (0 à 9) qui fait un tour complet et s'arrête
-     sur la bonne valeur, chiffre clé après chiffre clé. Les signes (+, ×,
-     M€, %) ne bougent pas. Le dégradé « Aurore » est recalé sur chaque
-     morceau (--x) pour rester continu sur toute la valeur.
-     Le texte d'origine reste lu par les lecteurs d'écran. Sans JS ou
-     animations réduites : la valeur s'affiche telle quelle. */
-  const statsBlock = document.querySelector('.stats');
+  /* 9. Chiffres clés : chaque valeur monte d'une fente invisible (masque
+     qui s'ouvre par le bas), puis son libellé apparaît. Joué une fois, en
+     vague. Sans JS ou animations réduites : tout est affiché tel quel. */
+  const statItems = [...document.querySelectorAll('.stats .stat')];
 
-  if (statsBlock && !reduceMotion.matches && 'IntersectionObserver' in window) {
-    const values = [...statsBlock.querySelectorAll('.stat__value')];
-
-    values.forEach((value, i) => {
-      const text = value.textContent;
-      value.style.setProperty('--i', i);
-      const parts = text.match(/\d|\D+/g) || [];
-      value.textContent = '';
-
-      const label = document.createElement('span');
-      label.className = 'visually-hidden';
-      label.textContent = text;
-      value.append(label);
-
-      parts.forEach((part, j) => {
-        const piece = document.createElement('span');
-        piece.setAttribute('aria-hidden', 'true');
-        if (/\d/.test(part)) {
-          // Molette : du chiffre suivant jusqu'au chiffre voulu, 10 crans,
-          // pour que chaque molette fasse exactement un tour
-          const digit = Number(part);
-          piece.className = 'odo';
-          piece.style.setProperty('--j', j);
-          const strip = document.createElement('span');
-          strip.className = 'odo__strip';
-          for (let k = 1; k <= 10; k += 1) {
-            const cell = document.createElement('span');
-            cell.textContent = (digit + k) % 10;
-            strip.append(cell);
-          }
-          piece.append(strip);
-        } else {
-          piece.className = 'odo-text';
-          piece.textContent = part;
-        }
-        value.append(piece);
-      });
-      value.classList.add('is-odo');
-    });
-
-    // Recale le dégradé : chaque morceau le décale de sa position
-    const alignGradient = () => {
-      values.forEach((value) => {
-        const left = value.getBoundingClientRect().left;
-        value.style.setProperty('--odo-w', `${value.getBoundingClientRect().width}px`);
-        value.querySelectorAll('.odo, .odo-text').forEach((piece) => {
-          piece.style.setProperty('--x', `${piece.getBoundingClientRect().left - left}px`);
-        });
-      });
-    };
-    alignGradient();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignGradient);
-    let resizeTick = false;
-    window.addEventListener('resize', () => {
-      if (resizeTick) return;
-      resizeTick = true;
-      requestAnimationFrame(() => { alignGradient(); resizeTick = false; });
-    });
-
-    statsBlock.classList.add('is-armed');
+  if (statItems.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    statItems.forEach((stat) => stat.classList.add('is-armed'));
     const statsObserver = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        statsObserver.disconnect();
-        statsBlock.classList.add('is-played');
-      }
-    }, { threshold: 0.5 });
-    statsObserver.observe(statsBlock);
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, i) => {
+          statsObserver.unobserve(entry.target);
+          entry.target.style.setProperty('--stat-delay', `${[0, 110, 200, 270][i] ?? i * 70}ms`);
+          entry.target.classList.add('is-played');
+        });
+    }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
+    statItems.forEach((stat) => statsObserver.observe(stat));
   }
 
 
