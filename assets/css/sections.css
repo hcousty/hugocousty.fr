@@ -1946,18 +1946,20 @@ img.about__photo {
   font-size: var(--text-body-sm);
 }
 
-/* Icône dans une pastille ronde grise : repère discret, monochrome.
-   Même pastille sur les cartes Expertises (accueil et agences) et sur les
-   cartes « Ce que vous y gagnez ». Icônes Lucide, trait 1,75, 22 px. */
+/* Icône dans un cercle à contour fin, sans fond : repère discret,
+   monochrome, dans l'esprit des étiquettes du site. Même cercle sur les
+   cartes Expertises (accueil et agences) et « Ce que vous y gagnez ».
+   Icônes Lucide (et dessins au même gabarit), trait 1,75, 22 px. */
 .card-icon,
 .gains__icon {
   box-sizing: content-box;
   width: 22px;
   height: 22px;
   margin-bottom: var(--space-2);
-  padding: 13px;
+  padding: 12px;
+  border: var(--border-width-hairline) solid var(--border-mid);
   border-radius: var(--radius-pill);
-  background: var(--surface-sunken);
+  background: transparent;
   color: var(--text-primary);
 }
 
