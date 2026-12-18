@@ -548,16 +548,11 @@
   /* 9 bis. Méthode en cartes empilées : chaque étape se fige sous
      l'en-tête et la suivante la recouvre. --cover (0 → 1) mesure à quel
      point une carte est recouverte, pour la faire légèrement reculer.
-     Mobile et tablette seulement ; sur ordinateur, la Méthode est une
-     frise en 4 colonnes. Rien si animations réduites (la liste verticale
-     reste affichée). */
+     Rien si animations réduites (la liste verticale reste affichée). */
   const stepsList = document.querySelector('#methode .steps');
   const stepItems = stepsList ? [...stepsList.querySelectorAll('.step')] : [];
 
-  // Ordinateur : frise en 4 colonnes (CSS), pas d'empilement
-  const stackScreen = window.matchMedia('(max-width: 63.99em)');
-
-  if (stepsList && stepItems.length > 1 && !reduceMotion.matches && stackScreen.matches) {
+  if (stepsList && stepItems.length > 1 && !reduceMotion.matches) {
     stepsList.classList.add('is-stacked');
     stepItems.forEach((el, i) => el.style.setProperty('--i', i));
 
@@ -567,7 +562,7 @@
     const methodeHead = methodeSection.querySelector('.section-head');
     // Mobile : le titre n'est pas figé (voir sections.css), les cartes se
     // figent juste sous la barre d'en-tête
-    const headSticks = window.matchMedia('(min-width: 48em) and (max-width: 63.99em)');
+    const headSticks = window.matchMedia('(min-width: 48em)');
     if (methodeHead) {
       methodeSection.classList.add('has-stack');
       const setTop = () => {

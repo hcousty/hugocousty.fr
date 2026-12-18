@@ -861,52 +861,58 @@ ul.expertise-cards {
   color: var(--text-muted);
 }
 
-/* Desktop : une frise. Les 4 étapes côte à côte sur un filet commun,
-   chacune marquée d'un point ; les lignes (titre, rythme, texte, actions,
-   livrable) s'alignent d'une colonne à l'autre grâce à subgrid. */
+/* Desktop : à gauche le numéro, le titre et le rythme ; à droite l'intro
+   et les actions ; le livrable en bas, sur toute la largeur du texte. */
 @media (min-width: 64em) {
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-    row-gap: var(--space-15);
-  }
-
   .step {
-    position: relative;
-    grid-row: span 6;
-    padding-block: var(--space-4) 0;
-    border-bottom: 0;
+    grid-template-columns: 6rem calc(50% - 6rem) minmax(0, 1fr); /* texte calé sur le chapô de l'en-tête */
+    grid-template-areas:
+      "num  title desc"
+      ".    when  desc"
+      ".    deliv list";
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: 0;
+    row-gap: var(--space-1);
+    padding-block: var(--space-5);
   }
 
-  @supports (grid-template-rows: subgrid) {
-    .step {
-      grid-template-rows: subgrid;
-    }
+  .step__number {
+    line-height: 1.15; /* même ligne de base visuelle que le titre */
   }
 
-  /* Point sur le filet, au début de chaque étape */
-  .step::before {
-    content: "";
-    position: absolute;
-    top: -4px;
-    left: 0;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--text-primary);
+  .step__title {
+    font-size: var(--text-h2);
   }
 
   .step__when {
     margin-top: 0;
   }
 
-  .step__list li:last-child {
-    border-bottom: 0;
+  .step__desc {
+    padding-left: var(--space-5);
   }
 
+  .step__list {
+    border-top: 0;
+    margin-left: var(--space-5);
+  }
+
+  .step__list li:first-child {
+    border-top: var(--border-width-hairline) solid var(--border-hairline);
+  }
+
+  /* Le livrable suit le rythme, juste sous le titre : pas de vide au milieu
+     de la colonne de gauche */
   .step__deliverable {
+    max-width: 22rem;
+    margin-top: var(--space-3);
     padding-top: var(--space-2);
     border-top: var(--border-width-hairline) solid var(--border-hairline);
+  }
+
+  .step__list {
+    margin-top: var(--space-1);
   }
 }
 
@@ -922,7 +928,7 @@ ul.expertise-cards {
 /* Mobile : pas de titre figé (il prendrait un tiers de l'écran et les
    cartes ne seraient jamais visibles en entier) ; les cartes se figent
    juste sous la barre d'en-tête. */
-@media (min-width: 48em) and (max-width: 63.99em) {
+@media (min-width: 48em) {
   #methode.has-stack .section-head {
     position: sticky;
     top: var(--header-height-top);
@@ -931,25 +937,33 @@ ul.expertise-cards {
   }
 }
 
-/* Ordinateur : la frise ci-dessus remplace l'empilement */
-@media (max-width: 63.99em) {
-  #methode .steps.is-stacked {
-    display: grid;
-    gap: var(--space-3);
-    border-top: 0;
+#methode .steps.is-stacked {
+  display: grid;
+  gap: var(--space-3);
+  border-top: 0;
+}
+
+#methode .steps.is-stacked .step {
+  position: sticky;
+  top: calc(var(--header-height-top) + var(--stack-top) + var(--i, 0) * var(--stack-offset)); /* se fige plus bas : l'empilement commence plus tôt */
+  padding: var(--space-4) var(--space-3);
+  border: var(--border-width-hairline) solid var(--border-hairline);
+  border-radius: var(--card-radius);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-stack);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover, 0) * .04));
+  filter: brightness(calc(1 - var(--cover, 0) * .04));
+}
+
+@media (min-width: 64em) {
+  #methode .steps.is-stacked .step {
+    padding: var(--space-6) var(--space-5);
   }
 
+  /* Dans une carte, le texte reprend la largeur disponible */
   #methode .steps.is-stacked .step {
-    position: sticky;
-    top: calc(var(--header-height-top) + var(--stack-top) + var(--i, 0) * var(--stack-offset)); /* se fige plus bas : l'empilement commence plus tôt */
-    padding: var(--space-4) var(--space-3);
-    border: var(--border-width-hairline) solid var(--border-hairline);
-    border-radius: var(--card-radius);
-    background: var(--surface-card);
-    box-shadow: var(--shadow-stack);
-    transform-origin: 50% 0;
-    transform: scale(calc(1 - var(--cover, 0) * .04));
-    filter: brightness(calc(1 - var(--cover, 0) * .04));
+    grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
