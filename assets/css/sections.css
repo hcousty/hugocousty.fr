@@ -132,11 +132,23 @@ img.hero__photo {
   object-position: 50% 0%;
 }
 
+/* Photo de travail (version OVH) : verticale, de dos devant les écrans.
+   On garde le profil et le haut de l'écran de code, et on l'assombrit
+   (écrans très clairs derrière le titre blanc) */
+img.hero__photo--travail {
+  --hero-dim: .8;
+  object-position: 50% 22%;
+}
+
 /* Mobile : la photo remplit tout l'écran, cadrée sur le visage ; le texte
    se pose en bas, sur un voile plus haut et plus sombre */
 @media (max-width: 47.99em) {
   img.hero__photo {
     object-position: 47% 30%;
+  }
+
+  img.hero__photo--travail {
+    object-position: 82% 30%;
   }
 
   .hero__media::after {
@@ -352,7 +364,7 @@ img.hero__photo {
    et s'efface un peu plus vite. */
 img.hero__photo {
   transform: scale(calc(1 + var(--hero-p, 0) * .25));
-  filter: blur(calc(var(--hero-p, 0) * 14px)) brightness(calc(1 - var(--hero-p, 0) * .35));
+  filter: blur(calc(var(--hero-p, 0) * 14px)) brightness(calc(var(--hero-dim, 1) - var(--hero-p, 0) * .35));
   will-change: transform, filter;
 }
 
