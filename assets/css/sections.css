@@ -1054,34 +1054,30 @@ ul.expertise-cards {
   }
 }
 
-/* Apparition des chiffres clés (main.js, module 9) : la valeur monte
-   d'une fente (masque ouvert par le bas, en même temps qu'elle glisse de
-   0,4em), puis le libellé arrive en fondu. Une fois, en vague : --stat-delay
-   par chiffre. Seuls clip-path, transform et opacity bougent. */
-.stat.is-armed .stat__value {
-  clip-path: inset(100% -0.2em -0.2em -0.2em);
-  transform: translateY(0.4em);
-}
+/* Reflet sur les chiffres clés : un motif régulier de bandes claires
+   (une franche, une plus fine), répété, posé sur le dégradé et découpé
+   dans le texte. Il glisse au rythme du défilement (--shine posé par
+   main.js) : un reflet passe sur chaque chiffre à intervalles réguliers,
+   avec un léger décalage d'un chiffre à l'autre (--shine-offset). Les
+   chiffres ne bougent pas. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .stats.has-shine .stat__value {
+    background:
+      linear-gradient(105deg,
+        transparent 0%, transparent 30%,
+        var(--shine-color) 40%, transparent 50%,
+        transparent 62%,
+        var(--shine-color-soft) 67%, transparent 72%,
+        transparent 100%)
+        calc(var(--shine, 0) * var(--shine-travel) + var(--shine-offset, 0em)) 0 / var(--shine-tile) 100% repeat-x,
+      linear-gradient(90deg, var(--stat-1), var(--stat-2) 38%, var(--stat-3) 68%, var(--stat-4));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
 
-.stat.is-armed .stat__label {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.stat.is-played .stat__value {
-  clip-path: inset(-0.2em -0.2em -0.2em -0.2em);
-  transform: none;
-  transition:
-    clip-path 900ms var(--ease-reveal) var(--stat-delay, 0ms),
-    transform 900ms var(--ease-reveal) var(--stat-delay, 0ms);
-}
-
-.stat.is-played .stat__label {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 600ms var(--ease-reveal) calc(var(--stat-delay, 0ms) + 260ms),
-    transform 600ms var(--ease-reveal) calc(var(--stat-delay, 0ms) + 260ms);
+  .stats.has-shine .stat:nth-child(2) .stat__value { --shine-offset: -1.5em; }
+  .stats.has-shine .stat:nth-child(3) .stat__value { --shine-offset: -3em; }
+  .stats.has-shine .stat:nth-child(4) .stat__value { --shine-offset: -4.5em; }
 }
 
 .stat__label {

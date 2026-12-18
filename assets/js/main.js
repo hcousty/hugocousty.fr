@@ -561,32 +561,13 @@
   }
 
 
-  /* 9. Chiffres clés : chaque valeur monte d'une fente invisible (masque
-     qui s'ouvre par le bas), puis son libellé apparaît. Joué une fois, en
-     vague. Sans JS ou animations réduites : tout est affiché tel quel. */
-  const statItems = [...document.querySelectorAll('.stats .stat')];
-
-  if (statItems.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
-    statItems.forEach((stat) => stat.classList.add('is-armed'));
-    const statsObserver = new IntersectionObserver((entries) => {
-      entries
-        .filter((entry) => entry.isIntersecting)
-        .forEach((entry, i) => {
-          statsObserver.unobserve(entry.target);
-          entry.target.style.setProperty('--stat-delay', `${[0, 110, 200, 270][i] ?? i * 70}ms`);
-          entry.target.classList.add('is-played');
-        });
-    }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
-    statItems.forEach((stat) => statsObserver.observe(stat));
-  }
-
-
-  /* 9 (suite). Reflet au rythme du défilement : logos des régies (page
-     agences). --shine (0 → 1) suit la traversée du bloc dans l'écran ;
-     le CSS déplace la bande claire en conséquence. Les logos eux-mêmes ne
-     bougent pas. Rien si les animations sont réduites. */
+  /* 9. Reflet au rythme du défilement : chiffres clés (accueil) et logos
+     des régies (page agences). --shine (0 → 1) suit la traversée du bloc
+     dans l'écran ; le CSS déplace les bandes claires en conséquence. Les
+     chiffres et les logos eux-mêmes ne bougent pas. Rien si les
+     animations sont réduites. */
   if (!reduceMotion.matches) {
-    document.querySelectorAll('.networks__list').forEach((block) => {
+    document.querySelectorAll('.stats, .networks__list').forEach((block) => {
       let ticking = false;
       const update = () => {
         const vh = window.innerHeight;
