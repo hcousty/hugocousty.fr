@@ -1609,9 +1609,13 @@ img.about__photo {
 
 .ai-bar,
 .ai-var,
-.ai-btn {
+.ai-btn,
+.ai-link {
   transform-box: fill-box;
 }
+
+/* Les liens se tracent de gauche à droite, d'un bord de boîte à l'autre */
+.ai-link { transform-origin: 0 50%; }
 
 .ai-bar { transform-origin: 50% 100%; }
 .ai-var,
@@ -1658,7 +1662,7 @@ img.about__photo {
 }
 
 .ai-console.is-armed .ai-bar { transform: scaleY(.15); }
-.ai-console.is-armed .ai-link { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ai-console.is-armed .ai-link { transform: scaleX(0); }
 .ai-console.is-armed .ai-node { opacity: 0; }
 .ai-console.is-armed .ai-var { opacity: 0; transform: scale(.6); }
 .ai-console.is-armed .ai-btn { transform: scale(1); }
@@ -1691,9 +1695,8 @@ img.about__photo {
 }
 
 .ai-console.is-played .ai-link {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 260ms var(--ease-out) calc(var(--i) * var(--step) + 560ms + var(--j) * 140ms);
+  transform: none;
+  transition: transform 260ms var(--ease-out) calc(var(--i) * var(--step) + 560ms + var(--j) * 140ms);
 }
 
 .ai-console.is-played .ai-var {
