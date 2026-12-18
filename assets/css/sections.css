@@ -1963,10 +1963,17 @@ img.about__photo {
 .iso-icon path {
   fill: var(--surface-card);
   stroke: currentColor;
-  stroke-width: 1.1; /* trait fin */
+  stroke-width: 1; /* écrans standard : 1 px reste net, en dessous il grisaille */
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
+}
+
+/* Écrans haute densité (Mac, téléphones) : trait plus fin, toujours net */
+@media (min-resolution: 2dppx) {
+  .iso-icon path {
+    stroke-width: .75;
+  }
 }
 
 .iso-icon .ln {
