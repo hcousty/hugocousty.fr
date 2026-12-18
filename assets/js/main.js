@@ -230,6 +230,75 @@
      propre page de confirmation. Sans JS, c'est ce même envoi classique. */
   const contactForm = document.querySelector('[data-contact-form]');
 
+  /* 5 a. Formulaire en 3 étapes : la demande (tuiles), les coordonnées,
+     puis des détails facultatifs. Une étape à la fois ; « Continuer »
+     vérifie les champs de l'étape avant de passer à la suivante. Sans JS,
+     les 3 étapes restent affichées l'une sous l'autre. */
+  const stepForm = contactForm && contactForm.matches('[data-form-steps]') ? contactForm : null;
+  let goToStep = null;
+
+  if (stepForm) {
+    const steps = [...stepForm.querySelectorAll('.form__step')];
+    const progress = stepForm.querySelector('[data-form-progress]');
+    const count = stepForm.querySelector('[data-step-count]');
+    const stepError = stepForm.querySelector('[data-step-error]');
+    const titles = ['Votre demande', 'Vos coordonnées', 'Détails facultatifs'];
+    let current = 0;
+
+    stepForm.classList.add('is-stepped');
+    progress.hidden = false;
+    stepForm.querySelectorAll('.form__nav[hidden], [data-step-back][hidden]').forEach((el) => { el.hidden = false; });
+
+    goToStep = (index, moveFocus = true) => {
+      const back = index < current;
+      current = index;
+      steps.forEach((step, i) => {
+        step.hidden = i !== index;
+        step.classList.toggle('is-back', back);
+      });
+      progress.style.setProperty('--done', index + 1);
+      count.textContent = `Étape ${index + 1} sur ${steps.length} · ${titles[index]}`;
+      if (moveFocus) steps[index].querySelector('.form__legend').focus();
+    };
+
+    const validStep = (index) => {
+      const step = steps[index];
+      if (index === 0) {
+        const chosen = step.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+        stepError.textContent = chosen ? '' : 'Choisissez au moins une option pour continuer.';
+        return chosen;
+      }
+      const fields = [...step.querySelectorAll('input, select, textarea')];
+      const invalid = fields.find((field) => !field.checkValidity());
+      if (invalid) {
+        invalid.reportValidity();
+        return false;
+      }
+      return true;
+    };
+
+    stepForm.addEventListener('click', (event) => {
+      if (event.target.closest('[data-step-next]') && validStep(current)) goToStep(current + 1);
+      if (event.target.closest('[data-step-back]')) goToStep(current - 1);
+    });
+
+    // Une tuile cochée efface le message « choisissez au moins une option »
+    steps[0].addEventListener('change', () => {
+      if (steps[0].querySelector('input:checked')) stepError.textContent = '';
+    });
+
+    // Entrée dans un champ avant la dernière étape : on avance, sans envoyer
+    stepForm.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.target.matches('textarea, button')) return;
+      if (current < steps.length - 1) {
+        event.preventDefault();
+        if (validStep(current)) goToStep(current + 1);
+      }
+    });
+
+    goToStep(0, false);
+  }
+
   if (contactForm && window.fetch && window.FormData) {
     const status = contactForm.querySelector('[data-form-status]');
     const button = contactForm.querySelector('[type="submit"]');
@@ -247,6 +316,15 @@
 
       // Téléphone facultatif : sans numéro, on n'envoie pas non plus l'indicatif
       const data = new FormData(contactForm);
+
+      // Nature de la demande (tuiles) : recopiée en tête du message, Brevo
+      // n'ayant pas de champ pour elle
+      const asks = data.getAll('DEMANDE');
+      data.delete('DEMANDE');
+      if (asks.length) {
+        const details = (data.get('DETAILS') || '').trim();
+        data.set('DETAILS', `Demande : ${asks.join(', ')}` + (details ? `\n\n${details}` : ''));
+      }
       if (!data.get('SMS')) {
         data.delete('SMS');
         data.delete('SMS__COUNTRY_CODE');

@@ -1,5 +1,6 @@
 # Génère les pictos isométriques des cartes (accueil : ads, web, crm, data ;
-# agences : setup, structure, tests, tracking, lock, book, invoice).
+# agences : setup, structure, tests, tracking, lock, book, invoice ;
+# formulaire : other).
 # Usage : python3 tools/iso-icons.py sortie.json, puis coller chaque <svg> dans la page.
 import math, json, sys
 C=math.cos(math.radians(30)); S=0.5
@@ -201,6 +202,14 @@ lines=[line(P(2,2,0.4),P(8,2,0.4)),line(P(2,4.5,0.4),P(6,4.5,0.4)),line(P(2,7,0.
 coins=[cylinder(14,5,2.6,0,0.9),cylinder(14,5,2.6,1.2,2.1)]
 groups=[('iso-sheet',sheet+fold,lines),('iso-coin iso-coin--1',coins[0],()),('iso-coin iso-coin--2',coins[1],())]
 icons['invoice']=render('invoice',groups)
+
+
+# ---------- Formulaire : « Autre » (un socle, deux cubes ; le petit se soulève) ----------
+plate=box(-7,-7,0,7,7,1)
+back=box(-4.5,-5,1,-0.5,-1,4.2)
+front=box(0.5,0.5,1,5.5,5.5,6)
+groups=[('iso-plate',plate,()),('iso-extra',back,()),('iso-block-main',front,())]
+icons['other']=render('other',groups)
 
 
 # ---------- Section IA : trois brouillons proposés, un visuel choisi ----------

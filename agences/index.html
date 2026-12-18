@@ -50,10 +50,10 @@
   <link rel="preload" href="/assets/fonts/Switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Switzer-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261218g">
-  <link rel="stylesheet" href="/assets/css/base.css?v=20261218g">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=20261218g">
-  <script src="/assets/js/main.js?v=20261218g" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=20261218h">
+  <script src="/assets/js/main.js?v=20261218h" defer></script>
 </head>
 <body>
 
@@ -401,7 +401,7 @@
         <div class="contact__block contact__block--form">
           <header class="section-head section-head--center">
             <h2 id="message-title">Ou envoyez&#8209;moi un message</h2>
-            <p class="section-head__intro">Le client, le besoin, le calendrier&nbsp;: quelques lignes suffisent. Je vous réponds sous 24&nbsp;h ouvrées.</p>
+            <p class="section-head__intro">Trois étapes rapides, la dernière est facultative. Je vous réponds sous 24&nbsp;h ouvrées.</p>
           </header>
           <!-- FORMULAIRE BREVO
                Envoi vers le formulaire Brevo « contact » : chaque demande crée
@@ -411,60 +411,121 @@
                main.js envoie le formulaire en arrière-plan puis redirige vers
                /merci/ ; sans JS, l'envoi classique affiche la page de Brevo.
                « email_address_check » est le piège à robots de Brevo. -->
-          <form class="form" action="https://69d584e9.sibforms.com/serve/MUIFAOrwsLKpqxNDzKh-BudMmTfIEijQmoxfqVlsXxhdE0MHe1u6HuxbJNPKfyTbhur6L_RyjD9fqBoy6JX6jMb8Gm0hxhWsItqpseh9jYAzOkwfzUFVg9Ijwq5pVw-OZKn03kd0nLfYe_xa_tnMTRygYdE1c9MMkv_hSoTf2AQnFVfkIQjR_la_rNNnGq9ZPOaHxAf8-cy0IIge" method="post" data-contact-form>
-            <div class="form__row">
-              <div class="field">
-                <label class="field__label" for="contact-prenom">Prénom</label>
-                <input class="field__input" id="contact-prenom" name="PRENOM" type="text" maxlength="200" autocomplete="given-name" required>
-              </div>
-              <div class="field">
-                <label class="field__label" for="contact-nom">Nom</label>
-                <input class="field__input" id="contact-nom" name="NOM" type="text" maxlength="200" autocomplete="family-name" required>
-              </div>
+          <form class="form form--steps" action="https://69d584e9.sibforms.com/serve/MUIFAOrwsLKpqxNDzKh-BudMmTfIEijQmoxfqVlsXxhdE0MHe1u6HuxbJNPKfyTbhur6L_RyjD9fqBoy6JX6jMb8Gm0hxhWsItqpseh9jYAzOkwfzUFVg9Ijwq5pVw-OZKn03kd0nLfYe_xa_tnMTRygYdE1c9MMkv_hSoTf2AQnFVfkIQjR_la_rNNnGq9ZPOaHxAf8-cy0IIge" method="post" data-contact-form data-form-steps>
+            <!-- 3 étapes (main.js, module 5) : la demande, les coordonnées, puis
+                 des détails facultatifs. Sans JS : les 3 blocs s'affichent l'un
+                 sous l'autre et le formulaire s'envoie d'un coup. Les choix
+                 « DEMANDE » sont recopiés en tête du champ DETAILS par main.js
+                 (Brevo n'a pas de champ dédié). -->
+            <div class="form__progress" data-form-progress hidden>
+              <p class="form__step-count" aria-live="polite" data-step-count>Étape 1 sur 3</p>
+              <ol class="form__bar" aria-hidden="true"><li></li><li></li><li></li></ol>
             </div>
-            <div class="field">
-              <label class="field__label" for="contact-email">Email</label>
-              <input class="field__input" id="contact-email" name="EMAIL" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label class="field__label" for="contact-tel">Téléphone <span class="field__optional">(facultatif)</span></label>
-              <div class="field__phone">
-                <select class="field__input" name="SMS__COUNTRY_CODE" aria-label="Indicatif du pays" autocomplete="tel-country-code">
-                  <option value="+33" selected>France (+33)</option>
-                  <option value="+41">Suisse (+41)</option>
-                  <option value="+32">Belgique (+32)</option>
-                  <option value="+352">Luxembourg (+352)</option>
-                  <option value="+377">Monaco (+377)</option>
-                  <option value="+1">Canada / États-Unis (+1)</option>
-                  <option value="+49">Allemagne (+49)</option>
-                  <option value="+34">Espagne (+34)</option>
-                  <option value="+39">Italie (+39)</option>
-                  <option value="+44">Royaume-Uni (+44)</option>
-                  <option value="+31">Pays-Bas (+31)</option>
-                  <option value="+351">Portugal (+351)</option>
-                </select>
-                <input class="field__input" id="contact-tel" name="SMS" type="tel" inputmode="tel" autocomplete="tel-national" pattern="[0-9 .()+\-]{6,22}" placeholder="06 12 34 56 78">
-              </div>
-            </div>
-            <div class="field">
-              <label class="field__label" for="contact-entreprise">Agence</label>
-              <input class="field__input" id="contact-entreprise" name="ENTREPRISE" type="text" maxlength="200" autocomplete="organization" required>
-            </div>
-            <div class="field">
-              <label class="field__label" for="contact-details">Votre besoin</label>
-              <textarea class="field__input" id="contact-details" name="DETAILS" rows="5" maxlength="500" required placeholder="Le type de client, les leviers concernés, le format envisagé et la date de démarrage souhaitée."></textarea>
-            </div>
-            <label class="field__check">
-              <input type="checkbox" name="OPT_IN" value="1" required>
-              <span>J’accepte d’être recontacté par téléphone ou par email.</span>
-            </label>
-            <div class="field field--trap" aria-hidden="true">
-              <label for="contact-check">Ne pas remplir</label>
-              <input id="contact-check" name="email_address_check" type="text" value="" tabindex="-1" autocomplete="off">
-            </div>
-            <input type="hidden" name="locale" value="fr">
 
-            <button class="btn btn--primary btn--block contact__cta" type="submit">Envoyer le message</button>
+            <fieldset class="form__step" data-step="1">
+              <legend class="form__legend" tabindex="-1">Sur quoi avez&#8209;vous besoin de renfort&#8239;?</legend>
+              <p class="field__note">Plusieurs choix possibles.</p>
+              <div class="choices">
+                <label class="choice">
+                  <input type="checkbox" name="DEMANDE" value="Setup et pilotage">
+                  <svg class="iso-icon iso-icon--setup" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(25.3 16.55) scale(2.5755)"><g class="iso-plate"><path d="M5.2 13 L-8.66 5 L-8.66 4 L5.2 12Z"/><path d="M13.86 8 L5.2 13 L5.2 12 L13.86 7Z"/><path d="M0 -1 L13.86 7 L5.2 12 L-8.66 4Z"/><path class="ln" d="M-0.87 1L10.39 7.5M-3.03 2.25L8.23 8.75M-5.2 3.5L6.06 10"/></g><g class="iso-knob iso-knob--1"><path d="M1.47 3.15 L-0.26 2.15 L-0.26 0.55 L1.47 1.55Z"/><path d="M2.86 2.35 L1.47 3.15 L1.47 1.55 L2.86 0.75Z"/><path d="M1.13 -0.25 L2.86 0.75 L1.47 1.55 L-0.26 0.55Z"/></g><g class="iso-knob iso-knob--2"><path d="M5.37 7.9 L3.64 6.9 L3.64 5.3 L5.37 6.3Z"/><path d="M6.75 7.1 L5.37 7.9 L5.37 6.3 L6.75 5.5Z"/><path d="M5.02 4.5 L6.75 5.5 L5.37 6.3 L3.64 5.3Z"/></g><g class="iso-knob iso-knob--3"><path d="M-0.26 7.15 L-1.99 6.15 L-1.99 4.55 L-0.26 5.55Z"/><path d="M1.13 6.35 L-0.26 7.15 L-0.26 5.55 L1.13 4.75Z"/><path d="M-0.61 3.75 L1.13 4.75 L-0.26 5.55 L-1.99 4.55Z"/></g></g></svg>
+                  <span class="choice__label">Setup et pilotage</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="DEMANDE" value="Structure de compte">
+                  <svg class="iso-icon iso-icon--structure" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 17.88) scale(2.3927)"><g class="iso-tier iso-tier--1"><path d="M12.12 7 L0 14 L0 12.6 L12.12 5.6Z"/><path d="M0 14 L-12.12 7 L-12.12 5.6 L0 12.6Z"/><path d="M0 -1.4 L12.12 5.6 L0 12.6 L-12.12 5.6Z"/></g><g class="iso-tier iso-tier--2"><path d="M8.66 4.6 L0 9.6 L0 8.2 L8.66 3.2Z"/><path d="M0 9.6 L-8.66 4.6 L-8.66 3.2 L0 8.2Z"/><path d="M0 -1.8 L8.66 3.2 L0 8.2 L-8.66 3.2Z"/></g><g class="iso-tier iso-tier--3"><path d="M5.2 2.2 L0 5.2 L0 3.8 L5.2 0.8Z"/><path d="M0 5.2 L-5.2 2.2 L-5.2 0.8 L0 3.8Z"/><path d="M0 -2.2 L5.2 0.8 L0 3.8 L-5.2 0.8Z"/></g></g></svg>
+                  <span class="choice__label">Structure de compte</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="DEMANDE" value="Tests créatifs">
+                  <svg class="iso-icon iso-icon--tests" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(11.24 34.52) scale(3.1522)"><g class="iso-ab iso-ab--a"><path d="M5.37 3.9 L-0.69 0.4 L-0.69 -9.6 L5.37 -6.1Z"/><path d="M6.06 3.5 L5.37 3.9 L5.37 -6.1 L6.06 -6.5Z"/><path d="M0 -10 L6.06 -6.5 L5.37 -6.1 L-0.69 -9.6Z"/><path class="ln" d="M0.17 -3.6 L4.5 -1.1 L4.5 -5.6 L0.17 -8.1ZM0.17 -2.1L4.5 0.4M0.17 -0.7L2.77 0.8"/></g><g class="iso-ab iso-ab--b"><path d="M13.16 8.4 L7.1 4.9 L7.1 -5.1 L13.16 -1.6Z"/><path d="M13.86 8 L13.16 8.4 L13.16 -1.6 L13.86 -2Z"/><path d="M7.79 -5.5 L13.86 -2 L13.16 -1.6 L7.1 -5.1Z"/><path class="ln" d="M7.97 0.9 L12.3 3.4 L12.3 -1.1 L7.97 -3.6ZM7.97 2.4L12.3 4.9M7.97 3.8L10.57 5.3"/></g></g></svg>
+                  <span class="choice__label">Tests créatifs</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="DEMANDE" value="Tracking et mesure">
+                  <svg class="iso-icon iso-icon--tracking" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(22.33 20.84) scale(2.7898)"><g class="iso-plate"><path d="M6.93 12 L-6.93 4 L-6.93 3 L6.93 11Z"/><path d="M13.86 8 L6.93 12 L6.93 11 L13.86 7Z"/><path d="M0 -1 L13.86 7 L6.93 11 L-6.93 3Z"/></g><g class="iso-bar iso-bar--1"><path d="M1.73 2.5 L-0.87 4 L-0.87 0 L1.73 -1.5Z"/><path d="M-0.87 4 L-3.46 2.5 L-3.46 -1.5 L-0.87 0Z"/><path d="M-0.87 -3 L1.73 -1.5 L-0.87 0 L-3.46 -1.5Z"/></g><g class="iso-bar iso-bar--2"><path d="M6.06 5 L3.46 6.5 L3.46 -0.5 L6.06 -2Z"/><path d="M3.46 6.5 L0.87 5 L0.87 -2 L3.46 -0.5Z"/><path d="M3.46 -3.5 L6.06 -2 L3.46 -0.5 L0.87 -2Z"/></g><g class="iso-bar iso-bar--3"><path d="M10.39 7.5 L7.79 9 L7.79 -1 L10.39 -2.5Z"/><path d="M7.79 9 L5.2 7.5 L5.2 -2.5 L7.79 -1Z"/><path d="M7.79 -4 L10.39 -2.5 L7.79 -1 L5.2 -2.5Z"/></g></g></svg>
+                  <span class="choice__label">Tracking et mesure</span>
+                </label>
+                <label class="choice choice--other">
+                  <input type="checkbox" name="DEMANDE" value="Autre chose">
+                  <svg class="iso-icon iso-icon--other" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 34.33) scale(2.3927)"><g class="iso-plate"><path d="M12.12 0 L0 7 L0 6 L12.12 -1Z"/><path d="M0 7 L-12.12 0 L-12.12 -1 L0 6Z"/><path d="M0 -8 L12.12 -1 L0 6 L-12.12 -1Z"/></g><g class="iso-extra"><path d="M3.9 -3.75 L0.43 -1.75 L0.43 -4.95 L3.9 -6.95Z"/><path d="M0.43 -1.75 L-3.03 -3.75 L-3.03 -6.95 L0.43 -4.95Z"/><path d="M0.43 -8.95 L3.9 -6.95 L0.43 -4.95 L-3.03 -6.95Z"/></g><g class="iso-block-main"><path d="M4.33 2 L0 4.5 L0 -0.5 L4.33 -3Z"/><path d="M0 4.5 L-4.33 2 L-4.33 -3 L0 -0.5Z"/><path d="M0 -5.5 L4.33 -3 L0 -0.5 L-4.33 -3Z"/></g></g></svg>
+                  <span class="choice__label">Autre chose</span>
+                </label>
+              </div>
+              <p class="field__note form__error" role="alert" data-step-error></p>
+              <div class="form__nav" hidden>
+                <button class="btn btn--primary" type="button" data-step-next>Continuer</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__step" data-step="2">
+              <legend class="form__legend" tabindex="-1">Vos coordonnées</legend>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="contact-prenom">Prénom</label>
+                  <input class="field__input" id="contact-prenom" name="PRENOM" type="text" maxlength="200" autocomplete="given-name" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="contact-nom">Nom</label>
+                  <input class="field__input" id="contact-nom" name="NOM" type="text" maxlength="200" autocomplete="family-name" required>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="contact-email">Email</label>
+                <input class="field__input" id="contact-email" name="EMAIL" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="contact-tel">Téléphone <span class="field__optional">(facultatif)</span></label>
+                <div class="field__phone">
+                  <select class="field__input" name="SMS__COUNTRY_CODE" aria-label="Indicatif du pays" autocomplete="tel-country-code">
+                    <option value="+33" selected>France (+33)</option>
+                    <option value="+41">Suisse (+41)</option>
+                    <option value="+32">Belgique (+32)</option>
+                    <option value="+352">Luxembourg (+352)</option>
+                    <option value="+377">Monaco (+377)</option>
+                    <option value="+1">Canada / États-Unis (+1)</option>
+                    <option value="+49">Allemagne (+49)</option>
+                    <option value="+34">Espagne (+34)</option>
+                    <option value="+39">Italie (+39)</option>
+                    <option value="+44">Royaume-Uni (+44)</option>
+                    <option value="+31">Pays-Bas (+31)</option>
+                    <option value="+351">Portugal (+351)</option>
+                  </select>
+                  <input class="field__input" id="contact-tel" name="SMS" type="tel" inputmode="tel" autocomplete="tel-national" pattern="[0-9 .()+\-]{6,22}" placeholder="06 12 34 56 78">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="contact-entreprise">Agence</label>
+                <input class="field__input" id="contact-entreprise" name="ENTREPRISE" type="text" maxlength="200" autocomplete="organization" required>
+              </div>
+              <label class="field__check">
+                <input type="checkbox" name="OPT_IN" value="1" required>
+                <span>J’accepte d’être recontacté par téléphone ou par email.</span>
+              </label>
+              <div class="form__nav" hidden>
+                <button class="btn btn--secondary" type="button" data-step-back>Retour</button>
+                <button class="btn btn--primary" type="button" data-step-next>Continuer</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__step" data-step="3">
+              <legend class="form__legend" tabindex="-1">Dites&#8209;m’en plus <span class="field__optional">(facultatif)</span></legend>
+              <div class="field">
+                <label class="visually-hidden" for="contact-details">Votre demande, en quelques lignes</label>
+                <textarea class="field__input" id="contact-details" name="DETAILS" rows="5" maxlength="500" placeholder="Le type de client, le format envisagé et la date de démarrage souhaitée."></textarea>
+                <p class="field__note">Vous pouvez aussi envoyer sans rien ajouter&nbsp;: on en parlera de vive voix.</p>
+              </div>
+              <div class="field field--trap" aria-hidden="true">
+                <label for="contact-check">Ne pas remplir</label>
+                <input id="contact-check" name="email_address_check" type="text" value="" tabindex="-1" autocomplete="off">
+              </div>
+              <input type="hidden" name="locale" value="fr">
+              <div class="form__nav form__nav--end">
+                <button class="btn btn--secondary" type="button" data-step-back hidden>Retour</button>
+                <button class="btn btn--primary contact__cta" type="submit">Envoyer ma demande</button>
+              </div>
+            </fieldset>
+
             <p class="field__note form__status" role="status" aria-live="polite" data-form-status></p>
             <p class="field__note">Vos informations servent uniquement à vous répondre. <a href="/confidentialite/">En savoir plus</a>.</p>
           </form>
