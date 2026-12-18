@@ -239,12 +239,6 @@ img.hero__photo {
   color: var(--text-secondary);
 }
 
-/* Sur la photo : un fond encre translucide, pour rester lisible même
-   quand l'étiquette passe sur une zone claire (le visage en mobile) */
-.hero .hero__label {
-  background: rgba(13, 16, 23, .42);
-}
-
 .hero__title .hero__label,
 .hero--center .hero__title .hero__label {
   display: block;
