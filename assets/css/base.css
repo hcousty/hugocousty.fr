@@ -750,7 +750,7 @@ select.field__input {
   background: var(--ink-900);
   color: var(--white);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: .875rem;
   font-weight: var(--weight-semibold);
   letter-spacing: .02em;
   line-height: 1;
@@ -885,6 +885,12 @@ select.field__input {
 
 /* Sans JS, le panneau reste masqué : le contenu reste accessible au défilement */
 .site-nav:not(.is-open) {
+  display: none;
+}
+
+/* Sans JS, le bouton menu ne ferait rien : on le masque (le plan du site
+   reste dans le pied de page). La classe js est posée dans le <head>. */
+html:not(.js) .nav-toggle {
   display: none;
 }
 

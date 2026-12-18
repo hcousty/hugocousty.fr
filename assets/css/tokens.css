@@ -144,21 +144,23 @@
 
 /* --- A3. Typographie (tokens/typography.css) -------------------------------- */
 :root {
-  --text-display-1: clamp(48px, 6vw, 84px);
-  --text-display-2: clamp(32px, 3.8vw, 52px);
-  --text-hero-center: clamp(34px, 4.5vw, 64px); /* titre centré du hero */
-  --text-h1: clamp(30px, 3.2vw, 44px);
-  --text-title: clamp(30px, 3.2vw, 44px); /* titres de section (h2) */
-  --text-h2: 28px;
-  --text-quote: clamp(26px, 2.7vw, 36px); /* témoignage principal : un cran au-dessus des avis courts, qui font aussi 40 à 50 mots */
-  --text-h3: 20px;
-  --text-lead: 20px;
-  --text-body: 16px;
-  --text-header-name: 18px; /* nom dans l'en-tête */
-  --text-header-name-small: 15px; /* nom à côté de la photo (en-tête clair) */
-  --text-body-sm: 14px;
-  --text-caption: 13px;
-  --text-label: 11px;
+  /* Tailles en rem (1rem = 16 px par défaut) : elles suivent la taille de
+     texte choisie dans le navigateur. */
+  --text-display-1: clamp(3rem, 6vw, 5.25rem);
+  --text-display-2: clamp(2rem, 3.8vw, 3.25rem);
+  --text-hero-center: clamp(2.125rem, 4.5vw, 4rem); /* titre centré du hero */
+  --text-h1: clamp(1.875rem, 3.2vw, 2.75rem);
+  --text-title: clamp(1.875rem, 3.2vw, 2.75rem); /* titres de section (h2) */
+  --text-h2: 1.75rem;
+  --text-quote: clamp(1.625rem, 2.7vw, 2.25rem); /* témoignage principal : un cran au-dessus des avis courts, qui font aussi 40 à 50 mots */
+  --text-h3: 1.25rem;
+  --text-lead: 1.25rem;
+  --text-body: 1rem;
+  --text-header-name: 1.125rem; /* nom dans l'en-tête */
+  --text-header-name-small: 0.9375rem; /* nom à côté de la photo (en-tête clair) */
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.8125rem;
+  --text-label: 0.6875rem;
 
   --leading-tight: 1;
   --leading-title: 1.05; /* titres de section : lignes serrées */

@@ -1760,6 +1760,7 @@ img.about__photo {
 
 .offer__top {
   display: flex;
+  flex-wrap: wrap; /* petits écrans : l'étiquette passe sous le titre plutôt que de faire déborder la carte */
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-15);
