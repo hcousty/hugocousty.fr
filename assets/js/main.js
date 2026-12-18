@@ -358,9 +358,9 @@
      « Validé par Hugo »). main.js pose is-armed (état de départ) puis
      is-played ; le CSS fait le reste.
      Animations réduites ou sans JS : l'état final, sans mouvement.
-     8 bis. Pictos des cartes : au survol (ordinateur), les pièces bougent
-     en CSS ; sur écran tactile, chaque picto joue ce mouvement une fois,
-     quand sa carte arrive à l'écran. */
+     8 bis. Pictos des cartes : chaque picto joue son mouvement quand il
+     arrive à l'écran (tous écrans) ; sur ordinateur, il rejoue au survol
+     de sa carte (CSS). */
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const aiScene = document.querySelector('.ai-console');
 
@@ -375,31 +375,122 @@
     aiObserver.observe(aiScene);
   }
 
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const isoCards = [...document.querySelectorAll('.iso-icon')]
-    .map((icon) => icon.closest('.expertise-card, .card, .gains__card'))
-    .filter(Boolean);
+  const isoIcons = [...document.querySelectorAll('.iso-icon')]
+    .filter((icon) => icon.closest('.expertise-card, .card, .gains__card'));
 
-  if (isoCards.length && !canHover.matches && !reduceMotion.matches && 'IntersectionObserver' in window) {
+  if (isoIcons.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    // On observe le picto lui-même : il joue quand il est bien dans l'écran
+    // (au-dessus du dernier quart), une fois par passage. Les pictos qui
+    // arrivent ensemble (une ligne de 4 sur ordinateur) partent en vague.
     const isoObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        isoObserver.unobserve(entry.target);
-        const card = entry.target;
-        card.classList.add('is-playing');
-        window.setTimeout(() => card.classList.remove('is-playing'), 1500);
-      });
-    }, { threshold: 0.6 });
-    isoCards.forEach((card) => isoObserver.observe(card));
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, i) => {
+          const card = entry.target.closest('.expertise-card, .card, .gains__card');
+          if (card.dataset.isoPlayed) return;
+          card.dataset.isoPlayed = '1';
+          window.setTimeout(() => {
+            card.classList.add('is-playing');
+            window.setTimeout(() => card.classList.remove('is-playing'), 1400);
+          }, i * 120);
+        });
+      entries
+        .filter((entry) => !entry.isIntersecting)
+        .forEach((entry) => {
+          // Sorti de l'écran : il pourra rejouer au prochain passage
+          const card = entry.target.closest('.expertise-card, .card, .gains__card');
+          if (!card.classList.contains('is-playing')) delete card.dataset.isoPlayed;
+        });
+    }, { threshold: 1, rootMargin: '0px 0px -25% 0px' });
+    isoIcons.forEach((icon) => isoObserver.observe(icon));
   }
 
 
-  /* 9. Reflet au rythme du défilement : chiffres clés (accueil) et logos
-     des régies (page agences). --shine (0 → 1) suit la traversée du bloc
-     dans l'écran ; le CSS déplace la bande claire en conséquence. Les
-     éléments eux-mêmes ne bougent pas. Rien si les animations sont réduites. */
+  /* 9. Chiffres clés : compteur à molettes, joué une fois. Chaque chiffre
+     devient une petite molette (0 à 9) qui fait un tour complet et s'arrête
+     sur la bonne valeur, chiffre clé après chiffre clé. Les signes (+, ×,
+     M€, %) ne bougent pas. Le dégradé « Aurore » est recalé sur chaque
+     morceau (--x) pour rester continu sur toute la valeur.
+     Le texte d'origine reste lu par les lecteurs d'écran. Sans JS ou
+     animations réduites : la valeur s'affiche telle quelle. */
+  const statsBlock = document.querySelector('.stats');
+
+  if (statsBlock && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    const values = [...statsBlock.querySelectorAll('.stat__value')];
+
+    values.forEach((value, i) => {
+      const text = value.textContent;
+      value.style.setProperty('--i', i);
+      const parts = text.match(/\d|\D+/g) || [];
+      value.textContent = '';
+
+      const label = document.createElement('span');
+      label.className = 'visually-hidden';
+      label.textContent = text;
+      value.append(label);
+
+      parts.forEach((part, j) => {
+        const piece = document.createElement('span');
+        piece.setAttribute('aria-hidden', 'true');
+        if (/\d/.test(part)) {
+          // Molette : du chiffre suivant jusqu'au chiffre voulu, 10 crans,
+          // pour que chaque molette fasse exactement un tour
+          const digit = Number(part);
+          piece.className = 'odo';
+          piece.style.setProperty('--j', j);
+          const strip = document.createElement('span');
+          strip.className = 'odo__strip';
+          for (let k = 1; k <= 10; k += 1) {
+            const cell = document.createElement('span');
+            cell.textContent = (digit + k) % 10;
+            strip.append(cell);
+          }
+          piece.append(strip);
+        } else {
+          piece.className = 'odo-text';
+          piece.textContent = part;
+        }
+        value.append(piece);
+      });
+      value.classList.add('is-odo');
+    });
+
+    // Recale le dégradé : chaque morceau le décale de sa position
+    const alignGradient = () => {
+      values.forEach((value) => {
+        const left = value.getBoundingClientRect().left;
+        value.style.setProperty('--odo-w', `${value.getBoundingClientRect().width}px`);
+        value.querySelectorAll('.odo, .odo-text').forEach((piece) => {
+          piece.style.setProperty('--x', `${piece.getBoundingClientRect().left - left}px`);
+        });
+      });
+    };
+    alignGradient();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignGradient);
+    let resizeTick = false;
+    window.addEventListener('resize', () => {
+      if (resizeTick) return;
+      resizeTick = true;
+      requestAnimationFrame(() => { alignGradient(); resizeTick = false; });
+    });
+
+    statsBlock.classList.add('is-armed');
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        statsObserver.disconnect();
+        statsBlock.classList.add('is-played');
+      }
+    }, { threshold: 0.5 });
+    statsObserver.observe(statsBlock);
+  }
+
+
+  /* 9 (suite). Reflet au rythme du défilement : logos des régies (page
+     agences). --shine (0 → 1) suit la traversée du bloc dans l'écran ;
+     le CSS déplace la bande claire en conséquence. Les logos eux-mêmes ne
+     bougent pas. Rien si les animations sont réduites. */
   if (!reduceMotion.matches) {
-    document.querySelectorAll('.stats, .networks__list').forEach((block) => {
+    document.querySelectorAll('.networks__list').forEach((block) => {
       let ticking = false;
       const update = () => {
         const vh = window.innerHeight;
