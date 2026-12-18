@@ -198,7 +198,7 @@
   --space-9: 128px;
   --space-10: 176px;
 
-  --gutter: clamp(20px, 5vw, 64px);
+  --gutter: max(clamp(20px, 5vw, 64px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* en paysage, rien sous l'encoche */
   --container-max: 1240px;
   --container-prose: 720px;
   --section-y: clamp(64px, 7.5vw, 112px);

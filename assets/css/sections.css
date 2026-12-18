@@ -1888,8 +1888,10 @@ img.about__photo {
   transition: var(--transition-control);
 }
 
-.faq__question:hover {
-  color: var(--text-accent);
+@media (hover: hover) and (pointer: fine) {
+  .faq__question:hover {
+    color: var(--text-accent);
+  }
 }
 
 /* Masque le triangle natif (Safari) */
@@ -1983,8 +1985,10 @@ img.about__photo {
   background-color: var(--surface-card);
 }
 
-.section--contact .field__input:hover {
-  border-color: var(--border-mid);
+@media (hover: hover) and (pointer: fine) {
+  .section--contact .field__input:hover {
+    border-color: var(--border-mid);
+  }
 }
 
 /* Deux blocs centrés l'un sous l'autre : réserver, puis écrire */
@@ -2793,8 +2797,10 @@ img.about__photo {
   color: var(--text-muted);
 }
 
-.soon__footer a:hover {
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .soon__footer a:hover {
+    color: var(--text-primary);
+  }
 }
 
 @media (min-width: 80em) {

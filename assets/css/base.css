@@ -59,6 +59,23 @@ ol[class] {
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* pas de flash gris au tap : chaque contrôle a son propre retour */
+}
+
+/* Tap immédiat (pas d'attente du double tap) et pas de sélection du
+   libellé quand on garde le doigt sur un bouton */
+a,
+button,
+[role="button"],
+summary {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.btn {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -69,6 +86,7 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100svh; /* sur mobile, sans compter la barre d'adresse */
   background: var(--surface-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -133,9 +151,11 @@ a {
   transition: var(--transition-control);
 }
 
-a:hover {
-  color: var(--text-primary);
-  text-decoration-thickness: 2px;
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--text-primary);
+    text-decoration-thickness: 2px;
+  }
 }
 
 strong {
@@ -312,9 +332,11 @@ main:has(> .hero:first-child) {
   transition: var(--transition-control), transform var(--duration-instant) var(--ease-out);
 }
 
-.btn:hover {
-  color: var(--text-primary);
-  text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
 }
 
 .btn:active {
@@ -327,10 +349,12 @@ main:has(> .hero:first-child) {
   color: var(--action-fg);
 }
 
-.btn--primary:hover {
-  background: var(--action-bg-hover);
-  border-color: var(--action-bg-hover);
-  color: var(--action-fg);
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: var(--action-bg-hover);
+    border-color: var(--action-bg-hover);
+    color: var(--action-fg);
+  }
 }
 
 .btn--primary:active {
@@ -352,8 +376,10 @@ main:has(> .hero:first-child) {
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.btn[target="_blank"]:hover::after {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn[target="_blank"]:hover::after {
+    transform: translate(2px, -2px);
+  }
 }
 
 /* Secondaire : contour fin, fond transparent */
@@ -362,9 +388,11 @@ main:has(> .hero:first-child) {
   background: transparent;
 }
 
-.btn--secondary:hover {
-  background: var(--glass-bg);
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .btn--secondary:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+  }
 }
 
 
@@ -473,8 +501,10 @@ main:has(> .hero:first-child) {
   color: var(--text-faint);
 }
 
-.field__input:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .field__input:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 .field__input:focus-visible {
@@ -611,9 +641,11 @@ select.field__input {
   white-space: nowrap;
 }
 
-.site-id:hover {
-  color: var(--text-primary);
-  text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .site-id:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
 }
 
 /* Identité, deux états :
@@ -882,9 +914,11 @@ select.field__input {
   text-decoration: none;
 }
 
-.site-nav__link:hover {
-  color: var(--text-primary);
-  text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .site-nav__link:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
 }
 
 /* Bloque le défilement de la page quand le menu mobile est ouvert */
@@ -937,9 +971,9 @@ select.field__input {
   z-index: var(--z-sticky-cta);
   display: flex;
   align-items: center;
-  height: var(--sticky-cta-height);
+  height: calc(var(--sticky-cta-height) + env(safe-area-inset-bottom, 0px));
   padding: var(--space-15) var(--gutter);
-  padding-bottom: max(var(--space-15), env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--space-15) + env(safe-area-inset-bottom, 0px)); /* au-dessus de la barre d'accueil de l'iPhone */
   pointer-events: none; /* la zone transparente autour du bouton laisse passer les clics */
   transition:
     transform var(--duration-base) var(--ease-out),
@@ -958,10 +992,12 @@ select.field__input {
   color: var(--white);
 }
 
-.sticky-cta .btn:hover {
-  border-color: var(--ink-700);
-  background: var(--ink-700);
-  color: var(--white);
+@media (hover: hover) and (pointer: fine) {
+  .sticky-cta .btn:hover {
+    border-color: var(--ink-700);
+    background: var(--ink-700);
+    color: var(--white);
+  }
 }
 
 .sticky-cta .btn:active {
@@ -1092,8 +1128,10 @@ select.field__input {
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.site-footer a:hover {
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .site-footer a:hover {
+    color: var(--text-primary);
+  }
 }
 
 @media (min-width: 64em) {
@@ -1122,13 +1160,14 @@ select.field__input {
   position: fixed;
   left: var(--gutter);
   right: var(--gutter);
-  bottom: var(--space-2);
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
   z-index: calc(var(--z-sticky-cta) + 1);
   display: grid;
   gap: var(--space-1);
   max-width: 28rem;
   max-height: calc(100svh - var(--space-4));
   overflow-y: auto;
+  overscroll-behavior: contain; /* le défilement du bandeau n'entraîne pas la page */
   padding: var(--space-25);
   border: var(--border-width-hairline) solid var(--border-hairline);
   border-radius: 24px;
@@ -1347,6 +1386,8 @@ select.field__input {
   cursor: pointer;
 }
 
-.consent-open:hover {
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .consent-open:hover {
+    color: var(--text-primary);
+  }
 }
