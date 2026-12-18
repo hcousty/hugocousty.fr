@@ -6,6 +6,8 @@ Usage : python3 tools/version-prod.py _site "agences cv"
 - retire des pages HTML les blocs entre <!-- prod:retirer ... --> et
   <!-- /prod:retirer -->, et du .htaccess les lignes entre # prod:retirer
   et # /prod:retirer ;
+- ajoute aux balises la classe donnée par data-prod-class (ex. le hero
+  sans photo : class="hero" data-prod-class="hero--plain") ;
 - s'arrête en erreur si un lien vers une page retirée subsiste, ou s'il
   reste un champ à compléter (<span class="todo">) dans une page.
 
@@ -27,6 +29,7 @@ for page in pages:
 
 html_block = re.compile(r"\n?[ \t]*<!-- prod:retirer\b.*?<!-- /prod:retirer -->", re.S)
 conf_block = re.compile(r"^# prod:retirer\b.*?^# /prod:retirer[^\n]*\n", re.S | re.M)
+prod_class = re.compile(r'class="([^"]*)"\s+data-prod-class="([^"]*)"')
 
 for path in sorted(site.rglob("*.html")) + [site / ".htaccess"]:
     if not path.exists():
@@ -34,6 +37,11 @@ for path in sorted(site.rglob("*.html")) + [site / ".htaccess"]:
     text = path.read_text(encoding="utf-8")
     pattern = conf_block if path.name == ".htaccess" else html_block
     new, count = pattern.subn("", text)
+    if path.suffix == ".html":
+        new, swaps = prod_class.subn(r'class="\1 \2"', new)
+        if swaps:
+            print(f"{path.relative_to(site)} : {swaps} classe(s) de prod ajoutée(s)")
+            count += swaps
     if count:
         path.write_text(new, encoding="utf-8")
         print(f"{path.relative_to(site)} : {count} bloc(s) retiré(s)")
@@ -48,6 +56,8 @@ for path in sorted(site.rglob("*.html")) + [site / ".htaccess"]:
             errors.append(f"{path.relative_to(site)} : lien vers /{page}/")
     if "prod:retirer" in text:
         errors.append(f"{path.relative_to(site)} : marqueur prod:retirer mal fermé")
+    if "data-prod-class" in text:
+        errors.append(f"{path.relative_to(site)} : data-prod-class non appliqué (mettre l'attribut juste après class)")
     if 'class="todo"' in text:
         errors.append(f"{path.relative_to(site)} : champ à compléter (class=\"todo\")")
 
