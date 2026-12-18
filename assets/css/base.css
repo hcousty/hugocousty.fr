@@ -1161,6 +1161,11 @@ html:not(.js) .nav-toggle {
   .site-footer__brand {
     grid-column: auto;
   }
+
+  /* Version OVH sans la colonne « Pour qui » : 3 colonnes, sans case vide */
+  .site-footer__top:not(:has(> :nth-child(4))) {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Pages avec section Contact : le footer prolonge le bloc noir du Contact */

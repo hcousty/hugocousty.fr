@@ -4,7 +4,9 @@
 # Au lancement, choisir le contenu :
 #   - « provisoire » : la page d'attente (provisoire/index.html) devient l'accueil,
 #     avec les assets et les pages légales ;
-#   - « site complet » : tout le site.
+#   - « site complet » : tout le site, sauf les pages pas encore publiées
+#     (PAGES_HORS_LIGNE ci-dessous) et les liens vers elles
+#     (tools/version-prod.py). Vercel, lui, publie tout le dépôt (préprod).
 # Pour automatiser à chaque push sur main le jour de la mise en ligne, ajouter :
 #   on:
 #     push:
@@ -53,6 +55,9 @@ jobs:
       - name: Préparer les fichiers à envoyer
         env:
           CONTENU: ${{ inputs.contenu }}
+          # Pages pas encore publiées sur OVH (dossiers à la racine, séparés par
+          # des espaces). Retirer un nom pour publier la page.
+          PAGES_HORS_LIGNE: "agences cv"
         run: |
           set -eu
           mkdir _site
@@ -66,6 +71,7 @@ jobs:
               --exclude=./.git --exclude=./.github --exclude=./.gitignore \
               --exclude="*.md" --exclude=./provisoire --exclude=./vercel.json --exclude=./tools \
               --exclude=./_site . | tar -xf - -C _site
+            python3 tools/version-prod.py _site "$PAGES_HORS_LIGNE"
           fi
           echo "Contenu envoyé : $CONTENU"
           find _site -maxdepth 1 | sort
