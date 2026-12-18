@@ -1963,6 +1963,32 @@ img.about__photo {
   color: var(--text-primary);
 }
 
+/* Pictos en perspective (cartes Expertises de l'accueil) : objets
+   isométriques au trait fin, sans cercle. Chaque face est remplie du fond
+   de la carte pour masquer ce qui est derrière. Les pièces sont groupées
+   (aimant / cubes, fenêtre / blocs, fiches, socle / barres) pour pouvoir
+   s'animer au survol de la carte. Dessins générés au gabarit 64 px. */
+.iso-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+  color: var(--text-primary);
+}
+
+.iso-icon path {
+  fill: var(--surface-card);
+  stroke: currentColor;
+  stroke-width: 1.1; /* trait fin */
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-icon .ln {
+  fill: none;
+}
+
 /* Dans les cartes Expertises, l'écart de la carte (gap) suffit : l'icône
    reste groupée avec son titre */
 .card-icon {

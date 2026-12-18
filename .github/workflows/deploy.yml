@@ -64,7 +64,7 @@ jobs:
             # Tout le site, sauf ce qui ne doit jamais partir
             tar -cf - \
               --exclude=./.git --exclude=./.github --exclude=./.gitignore \
-              --exclude="*.md" --exclude=./provisoire --exclude=./vercel.json \
+              --exclude="*.md" --exclude=./provisoire --exclude=./vercel.json --exclude=./tools \
               --exclude=./_site . | tar -xf - -C _site
           fi
           echo "Contenu envoyé : $CONTENU"
