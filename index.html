@@ -701,7 +701,7 @@
           <!-- FORMULAIRE BREVO
                Envoi vers le formulaire Brevo « contact » : chaque demande crée
                ou met à jour un contact dans Brevo. Les noms de champs (PRENOM,
-               NOM, EMAIL, SMS, ENTREPRISE, DETAILS, OPT_IN) sont ceux des
+               NOM, EMAIL, SMS, ENTREPRISE, DETAILS) sont ceux des
                attributs Brevo : ne pas les renommer.
                main.js envoie le formulaire en arrière-plan puis redirige vers
                /merci/ ; sans JS, l'envoi classique affiche la page de Brevo.
@@ -793,10 +793,6 @@
                 <label class="field__label" for="contact-entreprise">Entreprise <span class="field__optional">(facultatif)</span></label>
                 <input class="field__input" id="contact-entreprise" name="ENTREPRISE" type="text" maxlength="200" autocomplete="organization">
               </div>
-              <label class="field__check">
-                <input type="checkbox" name="OPT_IN" value="1" required>
-                <span>J’accepte d’être recontacté par téléphone ou par email.</span>
-              </label>
               <div class="form__nav" hidden>
                 <button class="btn btn--secondary" type="button" data-step-back>Retour</button>
                 <button class="btn btn--primary" type="button" data-step-next>Continuer</button>
