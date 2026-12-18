@@ -820,8 +820,8 @@ select.field__input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;  /* zone de tap confortable au doigt */
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
@@ -1097,9 +1097,9 @@ html:not(.js) .nav-toggle {
 .site-footer__social {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-left: -11px; /* aligne l'icône sur le texte, zone de clic large */
+  width: 44px;
+  height: 44px;
+  margin-left: -13px; /* aligne l'icône sur le texte, zone de clic large */
 }
 
 .site-footer__icon {
@@ -1129,6 +1129,8 @@ html:not(.js) .nav-toggle {
 }
 
 .site-footer a {
+  /* zone de tap agrandie de 4 px en haut et en bas, sans changer la mise en page */
+  padding-block: 4px;
   color: var(--text-secondary);
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
@@ -1326,7 +1328,7 @@ html:not(.js) .nav-toggle {
 }
 
 .consent__actions .btn {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 var(--space-1);
   border-radius: 12px;
   font-size: var(--text-caption);
@@ -1384,7 +1386,8 @@ html:not(.js) .nav-toggle {
 
 /* Lien « Gérer les cookies » du pied de page : un bouton qui a l'air d'un lien */
 .consent-open {
-  padding: 0;
+  padding: 4px 0;
+  margin-block: -4px; /* zone de tap plus haute, même place qu'un lien */
   border: 0;
   background: none;
   color: inherit;

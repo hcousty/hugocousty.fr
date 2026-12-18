@@ -91,6 +91,18 @@
   background: var(--ink-500); /* gris moyen : montre l'emplacement de la photo, même en thème inverse */
 }
 
+/* Voile encre en haut, sous la barre d'en-tête : le nom, « Disponible » et
+   les liens restent lisibles même si le haut de la photo est très clair */
+.hero__media::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: calc(var(--header-height-top) + 96px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(14, 14, 15, .42), transparent);
+}
+
 /* Voile encre du bas vers le haut : le texte reste lisible quelle que soit la photo */
 .hero__media::after {
   content: "";
@@ -128,7 +140,7 @@ img.hero__photo {
   }
 
   .hero__media::after {
-    background: linear-gradient(to top, rgba(14, 14, 15, .88) 0%, var(--veil-ink) 38%, transparent 70%);
+    background: linear-gradient(to top, rgba(14, 14, 15, .88) 0%, var(--veil-ink) 42%, rgba(14, 14, 15, .3) 66%, transparent 82%);
   }
 }
 
@@ -227,6 +239,12 @@ img.hero__photo {
   color: var(--text-secondary);
 }
 
+/* Sur la photo : un fond encre translucide, pour rester lisible même
+   quand l'étiquette passe sur une zone claire (le visage en mobile) */
+.hero .hero__label {
+  background: rgba(13, 16, 23, .42);
+}
+
 .hero__title .hero__label,
 .hero--center .hero__title .hero__label {
   display: block;
@@ -284,7 +302,6 @@ img.hero__photo {
 /* Survol des cartes (souris uniquement) : la carte monte de 2 px avec une
    ombre très douce. Désactivé si les animations sont réduites. */
 .expertise-card,
-.project-card,
 .offer {
   transition:
     transform var(--duration-base) var(--ease-out),
@@ -293,7 +310,6 @@ img.hero__photo {
 
 @media (hover: hover) and (pointer: fine) {
   .expertise-card:hover,
-  .project-card:hover,
   .offer:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-lift);
@@ -302,7 +318,6 @@ img.hero__photo {
 
 @media (prefers-reduced-motion: reduce) {
   .expertise-card:hover,
-  .project-card:hover,
   .offer:hover {
     transform: none;
   }
@@ -507,6 +522,44 @@ img.hero__photo {
 @media (hover: hover) {
   .logos__marquee:hover .logos__list.is-marquee {
     animation-play-state: paused;
+  }
+}
+
+/* Pause du bandeau : un toucher (ou un clic) sur les logos l'arrête ou le
+   relance ; le bouton, invisible jusqu'au focus clavier, fait de même */
+.logos__list.is-marquee.is-paused {
+  animation-play-state: paused;
+}
+
+.logos__pause {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.logos__pause:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  display: block;
+  margin: 0 auto var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width-hairline) solid var(--border-mid);
+  border-radius: 12px;
+  background: var(--surface-card);
+  font: inherit;
+  font-size: var(--text-body-sm);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logos__pause {
+    display: none;
   }
 }
 
@@ -808,58 +861,52 @@ ul.expertise-cards {
   color: var(--text-muted);
 }
 
-/* Desktop : à gauche le numéro, le titre et le rythme ; à droite l'intro
-   et les actions ; le livrable en bas, sur toute la largeur du texte. */
+/* Desktop : une frise. Les 4 étapes côte à côte sur un filet commun,
+   chacune marquée d'un point ; les lignes (titre, rythme, texte, actions,
+   livrable) s'alignent d'une colonne à l'autre grâce à subgrid. */
 @media (min-width: 64em) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: var(--space-15);
+  }
+
   .step {
-    grid-template-columns: 6rem calc(50% - 6rem) minmax(0, 1fr); /* texte calé sur le chapô de l'en-tête */
-    grid-template-areas:
-      "num  title desc"
-      ".    when  desc"
-      ".    deliv list";
-    grid-template-rows: auto auto 1fr;
-    align-items: start;
-    column-gap: 0;
-    row-gap: var(--space-1);
-    padding-block: var(--space-5);
+    position: relative;
+    grid-row: span 6;
+    padding-block: var(--space-4) 0;
+    border-bottom: 0;
   }
 
-  .step__number {
-    line-height: 1.15; /* même ligne de base visuelle que le titre */
+  @supports (grid-template-rows: subgrid) {
+    .step {
+      grid-template-rows: subgrid;
+    }
   }
 
-  .step__title {
-    font-size: var(--text-h2);
+  /* Point sur le filet, au début de chaque étape */
+  .step::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-primary);
   }
 
   .step__when {
     margin-top: 0;
   }
 
-  .step__desc {
-    padding-left: var(--space-5);
+  .step__list li:last-child {
+    border-bottom: 0;
   }
 
-  .step__list {
-    border-top: 0;
-    margin-left: var(--space-5);
-  }
-
-  .step__list li:first-child {
-    border-top: var(--border-width-hairline) solid var(--border-hairline);
-  }
-
-  /* Le livrable suit le rythme, juste sous le titre : pas de vide au milieu
-     de la colonne de gauche */
   .step__deliverable {
-    max-width: 22rem;
-    margin-top: var(--space-3);
     padding-top: var(--space-2);
     border-top: var(--border-width-hairline) solid var(--border-hairline);
-  }
-
-  .step__list {
-    margin-top: var(--space-1);
   }
 }
 
@@ -875,7 +922,7 @@ ul.expertise-cards {
 /* Mobile : pas de titre figé (il prendrait un tiers de l'écran et les
    cartes ne seraient jamais visibles en entier) ; les cartes se figent
    juste sous la barre d'en-tête. */
-@media (min-width: 48em) {
+@media (min-width: 48em) and (max-width: 63.99em) {
   #methode.has-stack .section-head {
     position: sticky;
     top: var(--header-height-top);
@@ -884,33 +931,25 @@ ul.expertise-cards {
   }
 }
 
-#methode .steps.is-stacked {
-  display: grid;
-  gap: var(--space-3);
-  border-top: 0;
-}
-
-#methode .steps.is-stacked .step {
-  position: sticky;
-  top: calc(var(--header-height-top) + var(--stack-top) + var(--i, 0) * var(--stack-offset)); /* se fige plus bas : l'empilement commence plus tôt */
-  padding: var(--space-4) var(--space-3);
-  border: var(--border-width-hairline) solid var(--border-hairline);
-  border-radius: var(--card-radius);
-  background: var(--surface-card);
-  box-shadow: var(--shadow-stack);
-  transform-origin: 50% 0;
-  transform: scale(calc(1 - var(--cover, 0) * .04));
-  filter: brightness(calc(1 - var(--cover, 0) * .04));
-}
-
-@media (min-width: 64em) {
-  #methode .steps.is-stacked .step {
-    padding: var(--space-6) var(--space-5);
+/* Ordinateur : la frise ci-dessus remplace l'empilement */
+@media (max-width: 63.99em) {
+  #methode .steps.is-stacked {
+    display: grid;
+    gap: var(--space-3);
+    border-top: 0;
   }
 
-  /* Dans une carte, le texte reprend la largeur disponible */
   #methode .steps.is-stacked .step {
-    grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr);
+    position: sticky;
+    top: calc(var(--header-height-top) + var(--stack-top) + var(--i, 0) * var(--stack-offset)); /* se fige plus bas : l'empilement commence plus tôt */
+    padding: var(--space-4) var(--space-3);
+    border: var(--border-width-hairline) solid var(--border-hairline);
+    border-radius: var(--card-radius);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-stack);
+    transform-origin: 50% 0;
+    transform: scale(calc(1 - var(--cover, 0) * .04));
+    filter: brightness(calc(1 - var(--cover, 0) * .04));
   }
 }
 
@@ -1128,18 +1167,18 @@ img.featured__visual {
 
 .projects {
   display: grid;
-  gap: var(--grid-gap);
+  gap: var(--space-5) var(--grid-gap);
 }
 
-/* Carte projet : blanche à fin contour, comme les cartes Expertises */
+/* Projet : pas de cadre, une liste réglée. Un filet au-dessus de chaque
+   projet, comme une fiche dans un classeur ; les cartes restent réservées
+   aux expertises et aux offres. */
 .project-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-15);
-  padding: var(--space-4); /* marge plus large : le texte reste loin des coins très arrondis */
-  border: var(--border-width-hairline) solid var(--border-hairline);
-  border-radius: var(--card-radius);
-  background: var(--surface-card);
+  padding-top: var(--space-3);
+  border-top: var(--border-width-hairline) solid var(--border-mid);
 }
 
 .project-card__title {
@@ -1255,7 +1294,7 @@ img.featured__visual {
   font-size: var(--text-quote); /* plus petit qu'un titre : les vrais avis font 30 à 40 mots */
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-title);
-  line-height: var(--leading-snug);
+  line-height: 1.25; /* texte de plusieurs lignes : un peu plus d'air qu'un titre */
   color: var(--text-primary);
 }
 
@@ -1467,7 +1506,7 @@ img.about__photo {
   font-size: var(--text-h3);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-heading);
-  line-height: var(--leading-snug);
+  line-height: 1.25; /* phrase de plusieurs lignes */
   color: var(--text-primary);
 }
 
@@ -1557,7 +1596,7 @@ img.about__photo {
   display: block;
   padding-left: 1.25em;
   font-size: var(--text-body);
-  line-height: var(--leading-snug);
+  line-height: 1.35; /* demande sur deux lignes en mobile */
   color: var(--text-primary);
 }
 
@@ -1770,6 +1809,13 @@ img.about__photo {
 .offers {
   display: grid;
   gap: var(--grid-gap);
+}
+
+/* Mobile et tablette (une colonne) : l'offre recommandée passe en tête */
+@media (max-width: 63.99em) {
+  .offer--featured {
+    order: -1;
+  }
 }
 
 .offer {
@@ -2000,6 +2046,43 @@ img.about__photo {
 
 /* Le cadre Cal.com est posé : le message laisse la place */
 .booking.is-loading:has(iframe)::before {
+  content: none;
+}
+
+/* Repli (sans JS, ou Cal.com bloqué) : message, bouton vers le calendrier
+   en ligne et adresse e-mail. Caché pendant le chargement normal. */
+.booking__fallback {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.booking__fallback p {
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-normal);
+}
+
+.booking__mail {
+  font-size: var(--text-body-sm);
+  color: var(--text-primary);
+}
+
+.booking.is-loading .booking__fallback,
+.booking:has(iframe) .booking__fallback {
+  display: none;
+}
+
+/* Échec : le repli prend la place du message, dans la hauteur réservée */
+.booking.is-loading.is-failed .booking__fallback {
+  display: grid;
+}
+
+.booking.is-loading.is-failed::before {
   content: none;
 }
 

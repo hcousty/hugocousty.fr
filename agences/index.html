@@ -387,7 +387,15 @@
           <!-- Calendrier Cal.com, chargé par main.js (module 6) à l'approche de la
                section. Pour changer de type de rendez-vous : modifier
                data-cal-link ici. -->
-          <div class="booking" id="cal-booking" data-cal-link="hugo-cousty-zfq5r8/secret" data-cal-namespace="secret"></div>
+          <div class="booking" id="cal-booking" data-cal-link="hugo-cousty-zfq5r8/secret" data-cal-namespace="secret">
+            <!-- Repli : visible sans JS, ou si Cal.com ne charge pas (bloqueur,
+                 réseau d'entreprise). Masqué pendant le chargement. -->
+            <div class="booking__fallback">
+              <p>Le calendrier ne s’affiche pas ici&#8239;? Ouvrez&#8209;le dans un nouvel onglet, ou écrivez&#8209;moi.</p>
+              <a class="btn btn--primary" href="https://cal.com/hugo-cousty-zfq5r8/secret" target="_blank" rel="noopener">Ouvrir le calendrier</a>
+              <a class="booking__mail" href="mailto:hello@hugocousty.fr">hello@hugocousty.fr</a>
+            </div>
+          </div>
         </div>
 
         <div class="contact__block contact__block--form">

@@ -282,7 +282,9 @@
      Code d'intégration fourni par Cal.com, réglé aux couleurs du site (thème
      sombre, couleur principale blanche, comme la section Contact). Le script de Cal.com n'est chargé qu'à
      l'approche du calendrier : il ne pèse pas sur le reste de la page.
-     Le lien et l'espace de noms viennent des attributs data-cal-* du bloc. */
+     Le lien et l'espace de noms viennent des attributs data-cal-* du bloc.
+     Le bloc contient un repli (lien direct + e-mail), visible sans JS et
+     affiché si le calendrier n'est pas prêt au bout de 8 s. */
   const booking = document.querySelector('[data-cal-link]');
 
   if (booking) {
@@ -314,8 +316,17 @@
 
       Cal.ns[ns]('on', {
         action: 'linkReady',
-        callback: () => booking.classList.remove('is-loading'),
+        callback: () => {
+          window.clearTimeout(calTimeout);
+          booking.classList.remove('is-loading', 'is-failed');
+        },
       });
+
+      // Cal.com bloqué ou trop lent : au bout de 8 s, on montre le repli
+      // (lien direct vers le calendrier et adresse e-mail)
+      const calTimeout = window.setTimeout(() => {
+        if (booking.classList.contains('is-loading')) booking.classList.add('is-failed');
+      }, 8000);
     };
 
     booking.classList.add('is-loading');
@@ -349,6 +360,21 @@
       marquee.appendChild(clone);
     });
     marquee.classList.add('is-marquee');
+
+    // Pause : un toucher ou un clic sur le bandeau, ou le bouton (clavier)
+    const band = marquee.closest('.logos__marquee') || marquee;
+    const pause = document.createElement('button');
+    pause.type = 'button';
+    pause.className = 'logos__pause';
+    pause.setAttribute('aria-pressed', 'false');
+    pause.textContent = 'Mettre en pause le défilement des logos';
+    band.before(pause);
+    const togglePause = () => {
+      const paused = marquee.classList.toggle('is-paused');
+      pause.setAttribute('aria-pressed', String(paused));
+    };
+    pause.addEventListener('click', togglePause);
+    band.addEventListener('click', togglePause);
   }
 
 
@@ -522,11 +548,16 @@
   /* 9 bis. Méthode en cartes empilées : chaque étape se fige sous
      l'en-tête et la suivante la recouvre. --cover (0 → 1) mesure à quel
      point une carte est recouverte, pour la faire légèrement reculer.
-     Rien si animations réduites (la liste verticale reste affichée). */
+     Mobile et tablette seulement ; sur ordinateur, la Méthode est une
+     frise en 4 colonnes. Rien si animations réduites (la liste verticale
+     reste affichée). */
   const stepsList = document.querySelector('#methode .steps');
   const stepItems = stepsList ? [...stepsList.querySelectorAll('.step')] : [];
 
-  if (stepsList && stepItems.length > 1 && !reduceMotion.matches) {
+  // Ordinateur : frise en 4 colonnes (CSS), pas d'empilement
+  const stackScreen = window.matchMedia('(max-width: 63.99em)');
+
+  if (stepsList && stepItems.length > 1 && !reduceMotion.matches && stackScreen.matches) {
     stepsList.classList.add('is-stacked');
     stepItems.forEach((el, i) => el.style.setProperty('--i', i));
 
@@ -536,7 +567,7 @@
     const methodeHead = methodeSection.querySelector('.section-head');
     // Mobile : le titre n'est pas figé (voir sections.css), les cartes se
     // figent juste sous la barre d'en-tête
-    const headSticks = window.matchMedia('(min-width: 48em)');
+    const headSticks = window.matchMedia('(min-width: 48em) and (max-width: 63.99em)');
     if (methodeHead) {
       methodeSection.classList.add('has-stack');
       const setTop = () => {

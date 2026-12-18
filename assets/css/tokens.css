@@ -370,7 +370,7 @@
 /* Sur l'encre (en-tête réduit, hero, footer) : vert plus clair, liens de
    navigation en blanc à 72 % (seule opacité de texte tolérée) */
 [data-theme="inverse"] {
-  --header-bar: rgba(13, 16, 23, .14);         /* sur le hero et les blocs sombres */
+  --header-bar: rgba(13, 16, 23, .34);         /* sur le hero et les blocs sombres : assez dense pour que le texte blanc reste lisible sur une photo claire */
   --status-available: #4CC98A;
   --status-pulse: rgba(76, 201, 138, .45);
   --header-link: rgba(255, 255, 255, .72);
