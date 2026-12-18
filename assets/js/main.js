@@ -245,6 +245,35 @@
     const titles = ['Votre demande', 'Vos coordonnées', 'Détails facultatifs'];
     let current = 0;
 
+    // Suivi GTM : form_start au premier choix, puis form_step à chaque
+    // étape affichée (numéro, nom, choix cochés). Dans GA4, l'écart entre
+    // les étapes donne le taux d'abandon de chacune.
+    const choices = () => [...steps[0].querySelectorAll('input[type="checkbox"]:checked')].map((input) => input.value);
+    const track = (event, extra = {}) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event, form_id: 'contact', form_choices: choices().join(', '), ...extra });
+    };
+    let started = false;
+
+    // Étape 3 : si « Autre chose » est coché, la consigne demande le besoin
+    // (c'est là que le message compte le plus) ; sinon, texte d'origine
+    const lastStep = steps[steps.length - 1];
+    const lastLegend = lastStep.querySelector('.form__legend');
+    const lastArea = lastStep.querySelector('textarea');
+    const lastNote = lastStep.querySelector('.field__note');
+    const lastDefault = { legend: lastLegend.innerHTML, placeholder: lastArea.placeholder, note: lastNote.innerHTML };
+    const lastOther = {
+      legend: 'Quel est votre besoin&#8239;? <span class="field__optional">(facultatif)</span>',
+      placeholder: 'En quelques mots : ce que vous cherchez à faire, et pour quand.',
+      note: 'Une ou deux phrases suffisent pour que je prépare notre échange.',
+    };
+    const adaptLastStep = () => {
+      const text = choices().includes('Autre chose') ? lastOther : lastDefault;
+      lastLegend.innerHTML = text.legend;
+      lastArea.placeholder = text.placeholder;
+      lastNote.innerHTML = text.note;
+    };
+
     stepForm.classList.add('is-stepped');
     progress.hidden = false;
     stepForm.querySelectorAll('.form__nav[hidden], [data-step-back][hidden]').forEach((el) => { el.hidden = false; });
@@ -258,7 +287,11 @@
       });
       progress.style.setProperty('--done', index + 1);
       count.textContent = `Étape ${index + 1} sur ${steps.length} · ${titles[index]}`;
-      if (moveFocus) steps[index].querySelector('.form__legend').focus();
+      if (index === steps.length - 1) adaptLastStep();
+      if (moveFocus) {
+        steps[index].querySelector('.form__legend').focus();
+        track('form_step', { form_step: index + 1, form_step_name: titles[index] });
+      }
     };
 
     const validStep = (index) => {
@@ -285,6 +318,10 @@
     // Une tuile cochée efface le message « choisissez au moins une option »
     steps[0].addEventListener('change', () => {
       if (steps[0].querySelector('input:checked')) stepError.textContent = '';
+      if (!started) {
+        started = true;
+        track('form_start', { form_step: 1, form_step_name: titles[0] });
+      }
     });
 
     // Entrée dans un champ avant la dernière étape : on avance, sans envoyer
@@ -345,7 +382,17 @@
       try { result = await response.json(); } catch (error) { /* réponse non JSON */ }
 
       if (response.ok && result.success !== false) {
-        window.location.href = '/merci/';
+        // form_submit pour GTM, puis la page de remerciement (au plus tard
+        // après 800 ms si GTM ne répond pas : bloqueur, refus des cookies)
+        let gone = false;
+        const thanks = () => {
+          if (gone) return;
+          gone = true;
+          window.location.href = '/merci/';
+        };
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'form_submit', form_id: 'contact', form_choices: asks.join(', '), eventCallback: thanks, eventTimeout: 800 });
+        window.setTimeout(thanks, 900);
         return;
       }
 
