@@ -1946,28 +1946,12 @@ img.about__photo {
   font-size: var(--text-body-sm);
 }
 
-/* Icône dans un cercle à contour fin, sans fond : repère discret,
-   monochrome, dans l'esprit des étiquettes du site. Même cercle sur les
-   cartes Expertises (accueil et agences) et « Ce que vous y gagnez ».
-   Icônes Lucide (et dessins au même gabarit), trait 1,75, 22 px. */
-.card-icon,
-.gains__icon {
-  box-sizing: content-box;
-  width: 22px;
-  height: 22px;
-  margin-bottom: var(--space-2);
-  padding: 12px;
-  border: var(--border-width-hairline) solid var(--border-mid);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-primary);
-}
-
-/* Pictos en perspective (cartes Expertises de l'accueil) : objets
+/* Pictos en perspective (cartes Expertises et « Ce que vous y gagnez ») : objets
    isométriques au trait fin, sans cercle. Chaque face est remplie du fond
    de la carte pour masquer ce qui est derrière. Les pièces sont groupées
    (aimant / cubes, fenêtre / blocs, fiches, socle / barres) pour pouvoir
-   s'animer au survol de la carte. Dessins générés au gabarit 64 px. */
+   s'animer au survol de la carte. Dessins générés par tools/iso-icons.py,
+   au gabarit 64 px. */
 .iso-icon {
   display: block;
   width: 64px;
@@ -1987,12 +1971,6 @@ img.about__photo {
 
 .iso-icon .ln {
   fill: none;
-}
-
-/* Dans les cartes Expertises, l'écart de la carte (gap) suffit : l'icône
-   reste groupée avec son titre */
-.card-icon {
-  margin-bottom: var(--space-05);
 }
 
 /* Grande carte 1 : le délai en chiffre, en dégradé « Aurore » comme les

@@ -1,5 +1,6 @@
-# Génère les pictos isométriques des cartes Expertises (accueil).
-# Usage : python3 tools/iso-icons.py sortie.json, puis coller chaque <svg> dans index.html.
+# Génère les pictos isométriques des cartes (accueil : ads, web, crm, data ;
+# agences : setup, structure, tests, tracking, lock, book, invoice).
+# Usage : python3 tools/iso-icons.py sortie.json, puis coller chaque <svg> dans la page.
 import math, json, sys
 C=math.cos(math.radians(30)); S=0.5
 def P(x,y,z): return ((x-y)*C, (x+y)*S - z)
@@ -132,5 +133,73 @@ bars=[box(1.5,2.5,1,4.5,5.5,5), box(6.5,2.5,1,9.5,5.5,8), box(11.5,2.5,1,14.5,5.
 groups=[('iso-plate',plate,())]
 for i,b in enumerate(bars): groups.append(('iso-bar iso-bar--%d'%(i+1),b,()))
 icons['data']=render('data',groups)
+
+
+# ---------- Page agences ----------
+def circle_fp(cx,cy,r,n=28):
+    return [(cx+r*math.cos(2*math.pi*k/n), cy+r*math.sin(2*math.pi*k/n)) for k in range(n)]
+def cylinder(cx,cy,r,z0,z1):
+    fp=circle_fp(cx,cy,r)
+    return smooth_prism(fp,[False]*len(fp),z0,z1)
+
+# 5. Setup et pilotage : console à 3 glissières
+plate=box(0,0,0,16,10,1)
+grooves=[line(P(1.5,y,1),P(14.5,y,1)) for y in (2.5,5,7.5)]
+knobs=[box(x-1,y-0.8,1,x+1,y+0.8,2.6) for x,y in ((4,2.5),(11,5),(7,7.5))]
+groups=[('iso-plate',plate,grooves)]+[('iso-knob iso-knob--%d'%(i+1),k,()) for i,k in enumerate(knobs)]
+icons['setup']=render('setup',groups)
+
+# 6. Structure de compte : 3 niveaux empilés (compte, campagnes, annonces)
+tiers=[box(0,0,0,14,14,1.4), box(2,2,2.4,12,12,3.8), box(4,4,4.8,10,10,6.2)]
+groups=[('iso-tier iso-tier--%d'%(i+1),t,()) for i,t in enumerate(tiers)]
+icons['structure']=render('structure',groups)
+
+# 7. Tests créatifs : deux visuels A / B debout
+def card(x0,lift=0):
+    b=box(x0,0,lift,x0+7,0.8,10+lift)
+    f=0.8
+    ln=[poly([P(x0+1,f,4.5+lift),P(x0+6,f,4.5+lift),P(x0+6,f,9+lift),P(x0+1,f,9+lift)]),
+        line(P(x0+1,f,3+lift),P(x0+6,f,3+lift)), line(P(x0+1,f,1.6+lift),P(x0+4,f,1.6+lift))]
+    return b, ln
+a,la=card(0); b2,lb=card(9)
+groups=[('iso-ab iso-ab--a',a,la),('iso-ab iso-ab--b',b2,lb)]
+icons['tests']=render('tests',groups)
+
+# 8. Tracking et mesure : mêmes barres que « Suivi et data »
+icons['tracking']=icons['data'].replace('iso-icon--data','iso-icon--tracking')
+
+# 9. Confidentialité : cadenas (corps large, anse épaisse)
+body=box(0,0,0,9,3,6.5)
+def arc(r,cx,cz,y,a0,a1,n=18):
+    return [P(cx+r*math.cos(math.radians(a0+(a1-a0)*k/n)),y,cz+r*math.sin(math.radians(a0+(a1-a0)*k/n))) for k in range(n+1)]
+y=1.5; cx=4.5; cz=9
+outer=[P(1.5,y,6)]+arc(3,cx,cz,y,180,0)+[P(7.5,y,6)]
+inner=[P(6.3,y,6)]+arc(1.8,cx,cz,y,0,180)+[P(2.7,y,6)]
+shackle=poly(outer+inner)
+key=[poly([P(4.5+0.6*math.cos(t*math.pi/8),3,3.8+0.6*math.sin(t*math.pi/8)) for t in range(16)]),
+     line(P(4.5,3,3.2),P(4.5,3,2))]
+groups=[('iso-shackle',[shackle],()),('iso-lock',body,key)]
+icons['lock']=render('lock',groups)
+
+# 10. Transmission : livre ouvert
+L=12
+left=poly([P(0,0,0),P(L,0,0),P(L,-7,2.2),P(0,-7,2.2)])
+right=poly([P(0,0,0),P(L,0,0),P(L,7,2.2),P(0,7,2.2)])
+def page_lines(sign):
+    out=[]
+    for k,t in enumerate((0.3,0.5,0.7)):
+        yy=sign*7*t; zz=2.2*t
+        out.append(line(P(1.5,yy,zz),P(L-1.5 if k<2 else L-5,yy,zz)))
+    return out
+groups=[('iso-page iso-page--left',[left],page_lines(-1)),('iso-page iso-page--right',[right],page_lines(1))]
+icons['book']=render('book',groups)
+
+# 11. Facturation : facture (coin replié) et pièces
+sheet=prism([(0,0),(10,0),(10,10.5),(7.5,13),(0,13)],0,0.4)
+fold=[poly([P(10,10.5,0.4),P(7.5,10.5,0.4),P(7.5,13,0.4)])]
+lines=[line(P(2,2,0.4),P(8,2,0.4)),line(P(2,4.5,0.4),P(6,4.5,0.4)),line(P(2,7,0.4),P(8,7,0.4)),line(P(2,9.5,0.4),P(5,9.5,0.4))]
+coins=[cylinder(14,5,2.6,0,0.9),cylinder(14,5,2.6,1.2,2.1)]
+groups=[('iso-sheet',sheet+fold,lines),('iso-coin iso-coin--1',coins[0],()),('iso-coin iso-coin--2',coins[1],())]
+icons['invoice']=render('invoice',groups)
 
 json.dump(icons, open(sys.argv[1],'w'), ensure_ascii=False, indent=1)
