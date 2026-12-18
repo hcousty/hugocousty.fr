@@ -2624,31 +2624,25 @@ img.about__photo {
 .iso-coin--1   { --move: translateY(-1.6px); }           /* les pièces montent */
 .iso-coin--2   { --move: translateY(-4px); }
 
-/* Construction des pictos à l'affichage (main.js : iso-armed, puis
-   iso-built quand le picto est bien dans l'écran). Le socle se pose, puis
-   chaque pièce descend de quelques pixels et se pose à son tour (--k :
-   rang de la pièce, --card-delay : rang de la carte dans la vague). Les
-   barres poussent depuis le socle. On passe par translate, scale et
-   opacity, indépendants de transform : le survol reste libre. */
-.iso-armed .iso-icon > g > g {
+/* Construction des pictos quand ils entrent dans l'écran (main.js) :
+   iso-hidden = pièces cachées un peu plus haut, sans transition (le picto
+   se défait hors de l'écran) ; iso-building = chaque pièce descend et se
+   pose à son tour (--k : rang de la pièce, --card-delay : rang de la carte
+   dans la vague). Les barres poussent depuis le socle. Seuls transform et
+   opacity bougent (compatibles Safari sur les éléments SVG). */
+.iso-hidden .iso-icon > g > g {
   opacity: 0;
-  translate: 0 -3px;
+  transform: translateY(-4px);
 }
 
-.iso-armed .iso-icon > g > .iso-bar {
-  translate: none;
-  scale: 1 0.15;
+.iso-hidden .iso-icon > g > .iso-bar {
+  transform: scaleY(0.15);
 }
 
-.iso-built .iso-icon > g > g {
-  opacity: 1;
-  translate: none;
-  scale: none;
+.iso-building .iso-icon > g > g {
   transition:
-    transform 460ms var(--iso-ease) var(--d, 0ms),
-    opacity 420ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms),
-    translate 700ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms),
-    scale 700ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms);
+    opacity 450ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms),
+    transform 700ms var(--ease-reveal) calc(var(--card-delay, 0ms) + var(--k, 0) * 150ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -530,34 +530,67 @@
     aiObserver.observe(aiScene);
   }
 
-  /* Pictos isométriques des cartes : ils se construisent à l'affichage,
-     une fois. Le socle d'abord, puis chaque pièce se pose l'une après
-     l'autre ; les cartes qui arrivent ensemble (une ligne de 4 sur
-     ordinateur) partent en vague. Le survol garde son mouvement à part
-     (CSS). Sans JS ou animations réduites : pictos affichés tels quels. */
+  /* Pictos isométriques des cartes : ils se construisent quand ils entrent
+     dans l'écran, en descendant comme en remontant. Le socle d'abord, puis
+     chaque pièce se pose l'une après l'autre ; les cartes qui arrivent
+     ensemble (une ligne de 4 sur ordinateur) partent en vague. Sorti de
+     l'écran, le picto se défait sans animation pour rejouer au passage
+     suivant. Le survol garde son mouvement (CSS). Sans JS ou animations
+     réduites : pictos affichés tels quels. */
   const isoCards = [...document.querySelectorAll('.expertise-card, .card, .gains__card')]
     .filter((card) => card.querySelector('.iso-icon'));
 
   if (isoCards.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    const pieceStep = 150;   // ms entre deux pièces
+    const pieceTime = 700;   // ms pour qu'une pièce se pose
+    const cardSteps = [0, 170, 320, 450];
+
     isoCards.forEach((card) => {
-      card.querySelectorAll('.iso-icon > g > g').forEach((piece, k) => {
-        piece.style.setProperty('--k', k);
-      });
-      card.classList.add('iso-armed');
+      const pieces = card.querySelectorAll('.iso-icon > g > g');
+      pieces.forEach((piece, k) => piece.style.setProperty('--k', k));
+      card.isoCount = pieces.length;
+      card.classList.add('iso-hidden');
     });
 
-    const isoObserver = new IntersectionObserver((entries) => {
+    const build = (card, i) => {
+      window.clearTimeout(card.isoTimer);
+      const delay = cardSteps[i] ?? i * 120;
+      card.style.setProperty('--card-delay', `${delay}ms`);
+      card.classList.add('iso-building');
+      card.classList.remove('iso-hidden');
+      // Une fois posé, on rend la main au survol (ses propres durées)
+      card.isoTimer = window.setTimeout(() => {
+        card.classList.remove('iso-building');
+      }, delay + (card.isoCount - 1) * pieceStep + pieceTime + 50);
+    };
+
+    const reset = (card) => {
+      window.clearTimeout(card.isoTimer);
+      card.classList.remove('iso-building');
+      card.classList.add('iso-hidden');
+    };
+
+    // Entrée : picto bien dans l'écran (60 % visible, hors du bas de l'écran)
+    const enterObserver = new IntersectionObserver((entries) => {
       entries
         .filter((entry) => entry.isIntersecting)
-        .forEach((entry, i) => {
-          const card = entry.target.closest('.expertise-card, .card, .gains__card');
-          isoObserver.unobserve(entry.target);
-          card.style.setProperty('--card-delay', `${[0, 170, 320, 450][i] ?? i * 120}ms`);
-          card.classList.add('iso-built');
-        });
+        .map((entry) => entry.target.closest('.expertise-card, .card, .gains__card'))
+        .filter((card) => card.classList.contains('iso-hidden'))
+        .forEach((card, i) => build(card, i));
     }, { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
-    // On observe le picto (bien dans l'écran), la carte reçoit la classe
-    isoCards.forEach((card) => isoObserver.observe(card.querySelector('.iso-icon')));
+
+    // Sortie : picto complètement hors de l'écran
+    const leaveObserver = new IntersectionObserver((entries) => {
+      entries
+        .filter((entry) => !entry.isIntersecting)
+        .forEach((entry) => reset(entry.target.closest('.expertise-card, .card, .gains__card')));
+    }, { threshold: 0 });
+
+    isoCards.forEach((card) => {
+      const icon = card.querySelector('.iso-icon');
+      enterObserver.observe(icon);
+      leaveObserver.observe(icon);
+    });
   }
 
 
