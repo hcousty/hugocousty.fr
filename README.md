@@ -79,7 +79,7 @@ Chaque section est encadrée par un commentaire `<!-- ===== N. NOM ===== -->` da
 
 ### Tâches courantes
 
-- **Mettre la photo dans l'en-tête** : remplacer `<span class="avatar avatar--placeholder">HC</span>` par `<img class="avatar" src="/assets/img/avatar.webp" alt="" width="64" height="64">` (image carrée, 64 px suffisent) dans les 5 pages.
+- **Photo de l'en-tête** : `assets/img/avatar-80.webp` et `avatar-160.webp` (écrans haute densité), recadrée sur le visage. Pour la changer, remplacer ces deux fichiers (images carrées).
 - **Remplacer un placeholder par une image** : remplacer le `<div class="placeholder" role="img" aria-label="…">…</div>` par
   `<img src="/assets/img/photo-hugo.webp" alt="…" width="…" height="…" loading="lazy">`
   (sans `loading="lazy"` pour la photo du hero, qui doit s'afficher tout de suite). Pour le hero, garder la classe `hero__photo` sur l'`<img>` : elle remplit tout le cadre arrondi (`object-fit: cover`). Prévoir une image d'au moins 2000 px de large, cadrée pour laisser le bas gauche assez calme (le texte se pose dessus, avec un voile sombre).
